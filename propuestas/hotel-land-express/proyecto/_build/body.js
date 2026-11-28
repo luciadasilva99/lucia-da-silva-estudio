@@ -59,10 +59,9 @@ ${C.rows.map((r, i) => `    <div class="rh rv" style="--d:${(.1 + i * .1).toFixe
 </section>
 
 <!-- CONTENIDO -->
-<section class="slide" id="contenido">
-  <div class="img bgfull" style="position:absolute; inset:0; background-image:url('img/${D.fondo}');"></div>
-  <div class="fl ondark">Arq. Clara Tacco Carulli &amp; D.I. Lucía Da Silva</div>
-  <div class="fr ondark">Cliente · Hotel Land Express</div>
+<section class="slide" id="contenido" style="background:#fff;">
+  <div class="fl">Arq. Clara Tacco Carulli &amp; D.I. Lucía Da Silva</div>
+  <div class="fr">Cliente · Hotel Land Express</div>
   <div class="card rv" style="--d:.15s">
     <div class="idx">
       <div class="l"><b>CONTENIDO</b><span>ANTEPROYECTO<br>DE INTERIORISMO<br>HABITACIÓN ${room}</span></div>
@@ -75,10 +74,10 @@ ${C.rows.map((r, i) => `    <div class="rh rv" style="--d:${(.1 + i * .1).toFixe
       </div>
     </div>
   </div>
-  <div class="num ondark"></div>
+  <div class="num"></div>
 </section>
 
-<!-- DOS OPCIONES -->
+<!--DOS OPCIONES -->
 <section class="slide" id="opciones" data-sec="Opciones">
   ${by}
   <div class="t rv"><h1>Dos opciones <span>· Habitación ${room}</span></h1><div class="s">La misma suite, dos niveles de detalle</div></div>

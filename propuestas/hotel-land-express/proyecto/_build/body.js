@@ -1,11 +1,11 @@
-// Cuerpo de la presentación de anteproyecto con modelado 3D (opción completa y opción esencial).
+// Cuerpo de la presentación de anteproyecto con modelado 3D (opción completa y opción simple).
 // Orden: portada, contenido, dos opciones, plantas, modelado por zona, vista de conjunto, pasos, gracias.
 module.exports = function ({ D, room, by, vista }) {
   const zonasTxt = D.zonas.map(z => z.zona.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' y $1');
 
   const dos = `<div class="dos">
 ${D.opciones.map((o, k) => `    <div class="op rv" style="--d:${(.15 + k * .15).toFixed(2)}s">
-      <div class="ph" style="background-image:url('img/${o.img}')"></div>
+      ${o.img ? `<div class="ph" style="background-image:url('img/${o.img}')"></div>` : ''}
       <div class="z">${o.z}</div><h3>${o.t}</h3><p>${o.p}</p>
       <ul>${o.items.map(i => `<li>${i}</li>`).join('')}</ul>
     </div>`).join('\n')}
@@ -17,8 +17,8 @@ ${D.opciones.map((o, k) => `    <div class="op rv" style="--d:${(.15 + k * .15).
 ${C.rows.map((r, i) => `    <div class="rh rv" style="--d:${(.1 + i * .1).toFixed(2)}s"><span>${r.o}</span></div>${r.imgs.map((im, k) => `<figure class="rv" style="--d:${(.15 + i * .12 + k * .06).toFixed(2)}s" data-src="img/${im}" data-cap="${r.o} · ${C.cols[k]}"><div class="ph" style="background-image:url('img/${im}')"></div></figure>`).join('')}`).join('\n')}
   </div>`;
 
-  // Cada escena se muestra por separado: primero la opción completa con su listado, después la esencial con el suyo.
-  const OP = [{ k: 'A', n: 'Completa', o: 'Esencial' }, { k: 'B', n: 'Esencial', o: 'Completa' }];
+  // Cada escena se muestra por separado: primero la opción completa con su listado, después la simple con el suyo.
+  const OP = [{ k: 'A', n: 'Completa', o: 'Simple' }, { k: 'B', n: 'Simple', o: 'Completa' }];
   const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
   const imgOf = (z, k) => k === 'A' ? z.img : z.alt.opts[0].img;
   const pinFor = (p, op) => {
@@ -29,7 +29,7 @@ ${C.rows.map((r, i) => `    <div class="rh rv" style="--d:${(.1 + i * .1).toFixe
     return Object.assign({}, p, { t: q ? cap(q) + ' · ' + rest : rest });
   };
   const itemFor = (t, op) => {
-    if (t.startsWith('<b>' + op.o + ':</b>') || /opción (esencial|completa)/.test(t) && !t.includes('opción ' + op.n.toLowerCase())) return null;
+    if (t.startsWith('<b>' + op.o + ':</b>') || /opción (simple|completa)/.test(t) && !t.includes('opción ' + op.n.toLowerCase())) return null;
     return cap(t.replace('<b>' + op.n + ':</b> ', '').replace(/^En las dos: /, '').replace(/^En la opción \w+, /, ''));
   };
   let n = 0;
@@ -53,7 +53,7 @@ ${C.rows.map((r, i) => `    <div class="rh rv" style="--d:${(.1 + i * .1).toFixe
   <div class="cover">
     <h1 class="rv" style="--d:.2s">ANTEPROYECTO DE INTERIORISMO</h1>
     <div class="sub rv" style="--d:.5s">HABITACIÓN ${room} &nbsp;·&nbsp; ${D.tipo}<span class="dsk"> &nbsp;—&nbsp; </span><br class="mob">HOTEL LAND EXPRESS</div>
-    <div class="city rv" style="--d:.7s">Modelado 3D &nbsp;·&nbsp; Opción completa y opción esencial</div>
+    <div class="city rv" style="--d:.7s">Modelado 3D &nbsp;·&nbsp; Opción completa y opción simple</div>
   </div>
   <div class="by rv" style="--d:1s">Arquitecta <b>Clara Tacco Carulli</b> &nbsp;·&nbsp; Diseñadora de interiores <b>Lucía Da Silva</b></div>
 </section>
@@ -66,7 +66,7 @@ ${C.rows.map((r, i) => `    <div class="rh rv" style="--d:${(.1 + i * .1).toFixe
     <div class="idx">
       <div class="l"><b>CONTENIDO</b><span>ANTEPROYECTO<br>DE INTERIORISMO<br>HABITACIÓN ${room}</span></div>
       <div class="r">
-        <a data-go="opciones"><b>01 / Dos opciones</b><br><span>Completa y esencial, en qué se diferencian.</span></a>
+        <a data-go="opciones"><b>01 / Dos opciones</b><br><span>Completa y simple, en qué se diferencian.</span></a>
         <a data-go="plantas"><b>02 / Plantas</b><br><span>Las dos opciones con sus medidas, para orientarse.</span></a>
         <a data-go="modelado"><b>03 / Modelado 3D por zona</b><br><span>${zonasTxt.charAt(0).toUpperCase() + zonasTxt.slice(1)}.</span></a>
         <a data-go="conjunto"><b>04 / Vista de conjunto</b><br><span>Toda la suite junta, opción por opción.</span></a>
@@ -93,8 +93,8 @@ ${vista('plantas', D.plantas).replace('<section class="slide', '<section data-se
   <div class="cv-txt cv-c">
     <div class="n rv">${room}</div>
     <div class="h rv" style="--d:.15s">MODELADO 3D</div>
-    <div class="k rv" style="--d:.25s">COMPLETA Y ESENCIAL</div>
-    <p class="rv" style="--d:.4s">Cada escena se ve primero en la opción completa y después en la esencial, cada una con lo que lleva. Los botones sobre la imagen muestran sus variantes.</p>
+    <div class="k rv" style="--d:.25s">COMPLETA Y SIMPLE</div>
+    <p class="rv" style="--d:.4s">Cada escena se ve primero en la opción completa y después en la simple, cada una con lo que lleva. Los botones sobre la imagen muestran sus variantes.</p>
   </div>
   <div class="num"></div>
 </section>

@@ -63,3 +63,5 @@
 
   /* Dos opciones: imágenes de igual alto, alineadas arriba y abajo */
   html:not(.mobile) .dos .ph { flex: none; height: 262px; }
+  html:not(.mobile) #plantas .pic .opt { top: 14px; right: 14px; bottom: auto; left: auto; flex-direction: column; align-items: stretch; border-radius: 18px; padding: 10px; }
+  html:not(.mobile) #plantas .pic .opt span { text-align: center; margin: 0 0 2px; }

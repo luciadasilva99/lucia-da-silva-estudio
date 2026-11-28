@@ -139,7 +139,7 @@ module.exports = {
       B: { t: 'Ver', a: 'A medida', as: 'banqueta', opts: [{ img: 'B_vanity_iron.jpg', n: 'Puff Iron', s: 'Dellacasa' }] } }
   },
 
-  plantas: { zona: 'Plantas', h: 'Plantas de interiorismo', s: 'Completa y simple, antes de recorrer los modelados', img: 'A_planta.jpg', ar: 1.415, alt: AB('A_planta.jpg', 'B_planta.jpg'), zt: 'Medidas', st: 'Planta de interiorismo',
+  plantas: { zona: 'Plantas', h: 'Plantas de interiorismo', s: 'Completa y simple, antes de recorrer los modelados', img: 'A_planta.jpg', ar: 1.415, alt: AB('A_planta.jpg', 'B_planta.jpg'), noside: true,
     items: ['Plantas en AutoCAD, con cotas generales en metros. Cada mueble estandarizado está dibujado con las medidas reales de la marca.', '<b>Paleta 60 · 30 · 10:</b> 60 % base clara (paredes y cielo raso), 30 % maderas y textiles neutros (Sándalo, Lino Chiaro, Tucson), 10 % acentos (verde, lima, dorado y negro).', 'La misma regla vale para todas las variantes de cada opción.'] },
 
   pasos: [

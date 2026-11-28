@@ -46,7 +46,7 @@ function vista(id, r) {
 <section class="slide${pair ? ' pairA' : ''}" id="${id}">
   ${by}
   <div class="t rv"><h1>${r.h || 'Modelado 3D'} <span>· ${r.zona}</span></h1><div class="s">${r.s || 'Habitación ' + room}</div></div>
-  <div class="pad">${pair ? `<div class="rnd full">
+  <div class="pad">${pair || r.noside ? `<div class="rnd full">
     <div class="frame has">${fr}</div>
   </div>` : `<div class="rnd">
     <div class="frame${r.img ? ' has' : ' rv'}" style="--d:.1s">${fr}</div>

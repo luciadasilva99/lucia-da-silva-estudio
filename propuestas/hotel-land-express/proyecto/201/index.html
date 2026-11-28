@@ -653,6 +653,8 @@
 
   /* Dos opciones: imágenes de igual alto, alineadas arriba y abajo */
   html:not(.mobile) .dos .ph { flex: none; height: 262px; }
+  html:not(.mobile) #plantas .pic .opt { top: 14px; right: 14px; bottom: auto; left: auto; flex-direction: column; align-items: stretch; border-radius: 18px; padding: 10px; }
+  html:not(.mobile) #plantas .pic .opt span { text-align: center; margin: 0 0 2px; }
 </style>
 </head>
 <body>
@@ -714,9 +716,8 @@
 <section data-sec="Plantas" class="slide" id="plantas">
   <div class="fl">Arq. Clara Tacco Carulli &amp; D.I. Lucía Da Silva</div><div class="fr">Cliente · Hotel Land Express</div>
   <div class="t rv"><h1>Plantas de interiorismo <span>· Plantas</span></h1><div class="s">Completa y simple, antes de recorrer los modelados</div></div>
-  <div class="pad"><div class="rnd">
-    <div class="frame has" style="--d:.1s"><div class="pic" style="--ar:1.415"><img src="img/A_planta.jpg" alt="Modelado 3D Plantas"><img class="altimg" data-o="1" src="img/B_planta.jpg" alt="Modelado 3D Plantas · opción Simple"><div class="opt"><span>Opción</span><button class="on" data-o="0">Completa<small>opción A</small></button><button data-o="1">Simple<small>opción B</small></button></div></div></div>
-    <div class="side rv" style="--d:.3s"><div class="z">Medidas</div><h3>Planta de interiorismo</h3><ul><li>Plantas en AutoCAD, con cotas generales en metros. Cada mueble estandarizado está dibujado con las medidas reales de la marca.</li><li><b>Paleta 60 · 30 · 10:</b> 60 % base clara (paredes y cielo raso), 30 % maderas y textiles neutros (Sándalo, Lino Chiaro, Tucson), 10 % acentos (verde, lima, dorado y negro).</li><li>La misma regla vale para todas las variantes de cada opción.</li></ul></div>
+  <div class="pad"><div class="rnd full">
+    <div class="frame has"><div class="pic" style="--ar:1.415"><img src="img/A_planta.jpg" alt="Modelado 3D Plantas"><img class="altimg" data-o="1" src="img/B_planta.jpg" alt="Modelado 3D Plantas · opción Simple"><div class="opt"><span>Opción</span><button class="on" data-o="0">Completa<small>opción A</small></button><button data-o="1">Simple<small>opción B</small></button></div></div></div>
   </div></div>
   <div class="num"></div>
 </section>

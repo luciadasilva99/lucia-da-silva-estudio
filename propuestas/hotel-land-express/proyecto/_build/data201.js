@@ -22,9 +22,9 @@ module.exports = {
       p: 'Conservamos la estructura existente y la renovamos con papel, pintura, tapizados y piezas puntuales.',
       items: [
         'Papel Muresco Cumaru 3112 en la pared de la cama (crema, oliva claro y celeste agua) y el resto de las paredes pintadas en un tono piedra clara sacado del mismo papel.',
-        'Respaldo y sommier retapizados en tela beige, almohadones y pie de cama en panne verde oliva, apliques dorados y mesas de luz Calvin en Sándalo.', 'Un cuadro delicado sobre la cama y todos los cuadros con el mismo marco fino en Sándalo.',
+        'Respaldo y sommier retapizados en tela beige, almohadones y pie de cama en panne verde oliva, apliques dorados y mesas de luz Calvin en Sándalo.', 'Un cuadro delicado sobre la cama y el resto de los cuadros con el mismo marco fino en Sándalo.',
         'Rack TV bajo en Sándalo, a la altura del escritorio, con la placa recortada al contorno del TV.',
-        'Sillones existentes retapizados en Tucson Beige.',
+        'Living: la pared de los sillones empapelada con el mismo Cumaru 3112 hasta el ingreso, sin cuadros, y sillones existentes retapizados en la misma tela beige de la cama.',
         'El mismo escritorio (a medida o Ravello), las mismas cortinas y la persiana.'
       ] }
   ],
@@ -90,18 +90,18 @@ module.exports = {
       ] },
 
     { zona: 'Living', img: 'A_liv.jpg', ar: R, alt: AB('A_liv.jpg', 'B_liv.jpg'), zt: 'Qué cambia', st: 'Living',
-      items: ['<b>Completa:</b> sofá nuevo con almohadones verdes y lima, y dos sillones Blau, uno a cada lado de la mesa ratona, con paso cómodo por detrás.', '<b>Simple:</b> sillones existentes retapizados en Tucson Beige.', 'En las dos: mesas ratonas Antequera en dos opciones, cuadros de Neuquén alternando paisaje y mapa, voile con textura de gasa y persiana exterior para oscurecer.'],
+      items: ['<b>Completa:</b> sofá nuevo con almohadones verdes y lima, y dos sillones Blau, uno a cada lado de la mesa ratona, con paso cómodo por detrás.', '<b>Simple:</b> pared de los sillones empapelada con el Cumaru 3112 hasta el ingreso, sin cuadros para no cargarla, y sillones existentes retapizados en la tela beige de la cama.', 'En las dos: mesas ratonas Antequera (Nina, con las Italian como alternativa), voile con textura de gasa y persiana exterior para oscurecer.'],
       pins: [
         { img: 'o_bold.webp', t: 'Completa · Sofá Bold (Antequera), 1,90 × 0,70 × h 0,82, en Tucson Beige', url: 'https://antequeramuebles.com.ar/productos/sofa-bolt-1o9vi/' },
         { img: 'o_sofa.jpg', t: 'Completa, opción 2 · Sofá Curvey existente, retapizado en Tucson Beige', url: 'https://antequeramuebles.com.ar/productos/2026-sofa-curvey-eplry/' },
         { img: 'o_blau.webp', t: 'Completa · Sillones Blau (Antequera), 0,64 × 0,68 × h 0,85, madera Sándalo y Tucson Sand. Dejan 0,83 m de paso por detrás', url: 'https://antequeramuebles.com.ar/productos/sillon-de-living-blau-7b5ae/' },
         { img: 'o_napoli.jpg', t: 'Completa, opción 2 · Sillones Napoli (Dellacasa), 0,94 × 0,88 × h 0,73, en Tucson Sand. Más envolventes, pero el paso de atrás queda en 0,72 m', url: 'https://dellacasa.com.ar/producto/living/sillones-de-1-cuerpo/sillon-napoli/' },
-        { img: 'c_sillones_b.jpg', t: 'Simple · Sillones existentes de 2 y 1 cuerpo, retapizados en Tucson Beige, almohadones en panne verde y lima' },
+        { img: 'c_papel_living_b.jpg', t: 'Simple · Pared de los sillones empapelada con Muresco Cumaru 3112, el mismo papel de la cama, desde el living hasta el ingreso. Sin cuadros: el papel ya tiene dibujo' },
+        { img: 'c_sillones_b.jpg', t: 'Simple · Sillones existentes de 2 y 1 cuerpo, retapizados en la tela beige de la cama, almohadones en panne verde y lima' },
         { img: 'o_nina.webp', t: 'Las dos · Mesas ratonas Nina (Antequera), 1,05 × 0,90 en verde Safari y 0,59 × 0,65 en dorado', url: 'https://antequeramuebles.com.ar/productos/mesa-centro-nina-15i0t/' },
         { img: 'o_italian.webp', t: 'Las dos, opción 2 · Mesas Italian (Antequera) en dorado: Ø 0,50 × h 0,50 y Ø 0,40 × h 0,65', url: 'https://antequeramuebles.com.ar/productos/2026-mesa-italian-zf1m6/' },
         { img: 'c_almohadones.jpg', t: 'Completa · Almohadones en panne verde inglés y lima en el sofá, y uno lima en cada sillón' },
         { img: 'c_cuadro_traful.jpg', t: 'Completa · Cuadro horizontal sobre el sofá: Lago Traful en blanco y negro con passepartout blanco y marco negro fino, una imagen de agua que transmite calma' },
-        { img: 'c_cuadros_living_b.jpg', t: 'Simple · Dos cuadros con marco fino en Sándalo: mapa del Lago Nahuel Huapi con Villa La Angostura y, al lado, el muelle del lago en blanco y negro' },
         { img: 'c_cortina_gasa.jpg', t: 'Las dos · Voile Trevira CS con textura de gasa de lino, en dos paños que abren desde el centro: liviano, lavable e ignífugo (apto hotel). Deja ver el balcón' },
         { img: 'c_persiana.jpg', t: 'Las dos · Persiana exterior de aluminio en ventana y balcón, para oscurecer del todo (a confirmar con el consorcio)' }
       ],
@@ -133,8 +133,7 @@ module.exports = {
       A: { t: 'Ver', a: 'Silla 687', as: 'a medida', opts: [{ img: 'A_esc_oslo.jpg', n: 'Silla Oslo', s: 'variante' }, { img: 'A_esc_ravello.jpg', n: 'Ravello', s: 'escritorio' }] },
       B: { t: 'Ver', a: 'Silla 687', as: 'a medida', opts: [{ img: 'B_esc_oslo.jpg', n: 'Silla Oslo', s: 'variante' }, { img: 'B_esc_ravello.jpg', n: 'Ravello', s: 'escritorio' }] } },
     'Living': {
-      A: { t: 'Ver', a: 'Bold + Blau', as: 'mesas Nina', opts: [{ img: 'A_liv_curvey.jpg', n: 'Sofá Curvey', s: 'variante' }, { img: 'A_liv_napoli.jpg', n: 'Sillones Napoli', s: 'variante' }, { img: 'A_liv_italian.jpg', n: 'Mesas Italian', s: 'variante' }] },
-      B: { t: 'Ver', a: 'Mesas Nina', as: 'Safari y dorado', opts: [{ img: 'B_liv_italian.jpg', n: 'Mesas Italian', s: 'variante' }] } },
+      A: { t: 'Ver', a: 'Bold + Blau', as: 'mesas Nina', opts: [{ img: 'A_liv_curvey.jpg', n: 'Sofá Curvey', s: 'variante' }, { img: 'A_liv_napoli.jpg', n: 'Sillones Napoli', s: 'variante' }] } },
     'Vanity, antebaño y coffee': {
       A: { t: 'Ver', a: 'A medida', as: 'banqueta', opts: [{ img: 'A_vanity_iron.jpg', n: 'Puff Iron', s: 'Dellacasa' }] },
       B: { t: 'Ver', a: 'A medida', as: 'banqueta', opts: [{ img: 'B_vanity_iron.jpg', n: 'Puff Iron', s: 'Dellacasa' }] } }

@@ -21,8 +21,8 @@ module.exports = {
     { z: 'Opción B', t: 'Simple',
       p: 'Conservamos la estructura existente y la renovamos con papel, pintura, tapizados y piezas puntuales.',
       items: [
-        'Papel Muresco Riviera Maison 219954, verde salvia claro, en la pared de la cama y el resto de las paredes pintadas en un tono acorde.',
-        'Respaldo existente retapizado en verde, apliques de pared blanco y dorado sobre las mesas de luz y pie de cama en panne verde inglés.',
+        'Papel Muresco Cumaru 3112 en la pared de la cama (crema, oliva claro y celeste agua) y el resto de las paredes pintadas en un tono piedra clara sacado del mismo papel.',
+        'Respaldo y sommier retapizados en tela beige, almohadones y pie de cama en panne verde oliva, apliques dorados y mesas de luz Calvin en Sándalo.', 'Un cuadro delicado sobre la cama y todos los cuadros con el mismo marco fino en Sándalo.',
         'Rack TV bajo en Sándalo, a la altura del escritorio, con la placa recortada al contorno del TV.',
         'Sillones existentes retapizados en Tucson Beige.',
         'El mismo escritorio (a medida o Ravello), las mismas cortinas y la persiana.'
@@ -31,7 +31,7 @@ module.exports = {
 
   paleta: [
     { n: 60, t: 'Base', p: 'Paredes y cielo raso en tonos cálidos y claros. Es el fondo de toda la suite.',
-      sw: [{ img: 'tx_lienzo_pampa.jpg', n: 'Papel Lienzo Pampa<br>7866/1 (A)' }, { img: 'sw_pared_b.jpg', n: 'Paredes B<br>tono Riviera' }, { img: 'sw_tiznado.jpg', n: 'Cielo raso<br>blanco tiznado' }, { img: 'tx_riviera.jpg', n: 'Papel Riviera<br>219954 (B)' }] },
+      sw: [{ img: 'tx_lienzo_pampa.jpg', n: 'Papel Lienzo Pampa<br>7866/1 (A)' }, { img: 'sw_pared_b.jpg', n: 'Paredes B<br>piedra Cumaru' }, { img: 'sw_tiznado.jpg', n: 'Cielo raso<br>blanco tiznado' }, { img: 'tx_cumaru.jpg', n: 'Papel Cumaru<br>3112 (B)' }] },
     { n: 30, t: 'Maderas y textiles neutros', p: 'Lino Chiaro y Sándalo en los muebles, tapizados Tucson y blackout arena. Dan calidez sin cargar.',
       sw: [{ img: 'm_sandalo.jpg', n: 'Sándalo<br>(Faplac)' }, { img: 'm_lino_chiaro.jpg', n: 'Lino Chiaro<br>(Faplac)' }, { img: 'tx_t5.jpg', n: 'Tucson<br>Beige' }, { img: 'tx_t4.jpg', n: 'Tucson<br>Sand' }, { img: 'sw_blackout.jpg', n: 'Blackout<br>arena' }] },
     { n: 10, t: 'Acentos', p: 'El verde, el lima y el dorado aparecen en pocos lugares: respaldo, cubrecama, almohadones y metales.',
@@ -48,27 +48,31 @@ module.exports = {
 
   zonas: [
     { zona: 'Dormitorio', img: 'A_dorm.jpg', ar: R, alt: AB('A_dorm.jpg', 'B_dorm.jpg'), zt: 'Qué cambia', st: 'Dormitorio',
-      items: ['<b>Completa:</b> paredes empapeladas en Muresco Room Lienzo Pampa 7866/1, respaldo alto en panne verde inglés con varillado Sándalo y gargantas LED cálidas.', '<b>Simple:</b> papel Riviera Maison 219954 verde salvia claro en la cabecera, paredes en tono acorde, apliques de pared blanco y dorado (Devotion) sobre las mesas de luz y pie de cama en panne verde inglés.', 'En las dos: set de 6 cuadros de Neuquén en blanco y negro en la pared lateral, blackout textil para dormir a oscuras, voile, cielo raso blanco tiznado y spots de luz cálida.'],
+      items: ['<b>Completa:</b> paredes empapeladas en Muresco Room Lienzo Pampa 7866/1, respaldo alto en panne verde inglés con varillado Sándalo y gargantas LED cálidas.', '<b>Simple:</b> papel Muresco Cumaru 3112 en la cabecera, paredes en piedra clara, respaldo y sommier en tela beige, apliques dorados (Devotion), mesas de luz Calvin en Sándalo, pie de cama y almohadones verde oliva y un cuadro delicado con marco Sándalo.', 'En las dos: set de 6 cuadros de Neuquén en blanco y negro en la pared lateral (marco negro en la completa, Sándalo en la simple), blackout textil para dormir a oscuras, voile, cielo raso blanco tiznado y spots de luz cálida.'],
       pins: [
         { img: 'tx_lienzo_pampa.jpg', t: 'Completa · Papel Muresco Colección 137 Room, Lienzo Pampa 7866/1, en todas las paredes de la suite (rollo 0,52 × 10 m)' },
         { img: 'c_respaldo_a.jpg', t: 'Completa · Respaldo alto tapizado en panne verde inglés, con faldón' },
         { img: 'm_sandalo.jpg', t: 'Completa · Varillado del respaldo en melamina Sándalo (Faplac)' },
         { img: 'c_led.jpg', t: 'Completa · Gargantas LED de luz cálida: pared de la cama, cortinas y pasillo de ingreso' },
-        { img: 'tx_riviera.jpg', t: 'Simple · Papel Muresco Riviera Maison 219954, verde salvia claro, textura tipo lino, en la pared de la cama' },
-        { img: 'sw_pared_b.jpg', t: 'Simple · Resto de las paredes pintadas en un tono acorde al papel; molduras y cielo raso en blanco tiznado' },
-        { img: 'c_mesa_luz.jpg', t: 'Las dos · Mesas de luz Hanoi: base en melamina lisa Sándalo, más cálida que el blanco y sin vetas' },
-        { img: 'o_calvin.jpg', t: 'Las dos, opción 2 · Mesa de luz Calvin II (C-Home), 0,70 × 0,45 × h 0,70, laqueada (color a elección) con estructura de metal', url: 'https://www.c-home.com.ar/productos/mesa-de-luz-cattelan-p7w51/' },
-        { img: 'c_cuadros.jpg', t: 'Las dos · Set de 6 cuadros de Neuquén en blanco y negro en la pared lateral, alineados con el placard' },
-        { img: 'o_devotion.jpg', t: 'Simple · Apliques de pared Devotion blanco con portalámpara dorado mate, brazo corto de 20 cm y campana de 14 × 16, todo de chapa. A 1,15 m, donde termina el respaldo', url: 'https://www.devotion.com.ar/productos/aplique-de-pared-blanco-detalles-dorados-y-multiples-movimientos-verticales-en-2-sectores/' },
+        { img: 'tx_cumaru.jpg', t: 'Simple · Papel Muresco Cumaru 3112 en la pared de la cama: geométrico en crema, oliva claro y celeste agua' },
+        { img: 'sw_pared_b.jpg', t: 'Simple · Resto de las paredes en piedra clara, uno de los tonos del mismo papel; molduras y cielo raso en blanco tiznado' },
+        
+        { img: 'c_mesa_luz.jpg', t: 'Completa · Mesas de luz Calvin II (C-Home), 0,70 × 0,45 × h 0,70, laqueadas con estructura de metal negro' },
+        { img: 'o_calvin.jpg', t: 'Simple · Mesas de luz Calvin II (C-Home) en melamina Sándalo, con estructura de metal negro', url: 'https://www.c-home.com.ar/productos/mesa-de-luz-cattelan-p7w51/' },
+        { img: 'c_cuadros.jpg', t: 'Completa · Set de 6 cuadros de Neuquén en blanco y negro en la pared lateral, marco negro fino' },
+        { img: 'c_cuadros_b.jpg', t: 'Simple · El mismo set de 6 cuadros, con marco fino en Sándalo y passepartout crudo' },
+        { img: 'c_cuadro_delicado.jpg', t: 'Simple · Cuadro sobre la cama de 0,80 × 0,55: marco fino en Sándalo, passepartout crudo grande y foto chica, para no competir con el papel' },
+        { img: 'o_devotion.jpg', t: 'Simple · Apliques de pared Devotion en dorado envejecido, brazo corto y campana de chapa. A 1,15 m, donde termina el respaldo', url: 'https://www.devotion.com.ar/productos/aplique-de-pared-dorado-envejecido-con-multiples-movimientos-verticales-en-2-sectores/' },
         { img: 'c_aplique_b.jpg', t: 'Simple · Un aplique a cada lado de la cama, en el mismo punto de luz que en la opción completa' },
-        { img: 'c_pie_cama.jpg', t: 'Simple · Pie de cama en panne verde inglés, 0,50 de ancho, cae a los costados' },
-        { img: 'c_respaldo_b.jpg', t: 'Simple · Respaldo existente: se conserva y se retapiza en verde' },
+        { img: 'c_pie_cama.jpg', t: 'Simple · Pie de cama y almohadones en panne verde oliva; el pie de cama de 0,50 cae a los costados' },
+        { img: 'tx_tela_beige.jpg', t: 'Simple · Respaldo existente y sommier retapizados en tela beige lisa' },
+        { img: 'c_respaldo_b.jpg', t: 'Simple · Cama completa: respaldo y sommier beige, ropa de cama verde y mesas de luz Sándalo' },
         { img: 'tx_t0.jpg', t: 'Las dos · Cubrecama jacquard en verde grisáceo' },
         { img: 'c_blackout.jpg', t: 'Las dos · Cortina blackout textil color arena, en riel doble con el voile: de noche no entra luz' }
       ] },
 
     { zona: 'Escritorio y rack TV', img: 'A_esc.jpg', ar: R, alt: AB('A_esc.jpg', 'B_esc.jpg'), zt: 'Qué cambia', st: 'Escritorio y rack TV',
-      items: ['<b>Completa:</b> rack giratorio alto con varillado, que sigue sobre la pared del escritorio.', '<b>Simple:</b> rack bajo en Sándalo, a la altura del escritorio, con la placa recortada al contorno del TV, y columna de 3 cuadritos junto a los colgantes.', 'En las dos: el mismo escritorio (a medida o Ravello), dos colgantes Milan a distinta altura, dos opciones de silla y el mapa de Neuquén en relieve detrás del TV.'],
+      items: ['<b>Completa:</b> rack giratorio alto con varillado, que sigue sobre la pared del escritorio.', '<b>Simple:</b> rack bajo en Sándalo, a la altura del escritorio, con la placa recortada al contorno del TV, y columna de 3 cuadritos con marco Sándalo junto a los colgantes.', 'En las dos: el mismo escritorio (a medida o Ravello), dos colgantes Milan a distinta altura, dos opciones de silla y el mapa de Neuquén en relieve detrás del TV.'],
       pins: [
         { img: 'o_milan.jpg', t: 'Las dos · Colgantes Milan (Kolor Iluminación), Ø 0,12 × 0,18, negro con detalles cobre. Dos unidades a distinta altura' },
         { img: 'o_colgante.jpg', t: 'Alternativa · Colgante Rain (Indigo Lumières) en dorado, el de la propuesta anterior', url: 'https://indigolumieres.com/productos/rain/' },
@@ -76,7 +80,7 @@ module.exports = {
         { img: 'o_oslo.webp', t: 'Las dos, opción 2 · Silla Oslo (Antequera), 0,48 × 0,48 × h 0,78, lenga lustrada y asiento tapizado', url: 'https://antequeramuebles.com.ar/productos/silla-oslo/' },
         { img: 'c_escritorio_a.jpg', t: 'Las dos · Escritorio a medida: tapa y pata cilindro en melamina lisa Sándalo (Faplac)' },
         { img: 'c_varillado_esc.jpg', t: 'Completa · Varillado Sándalo sobre la pared del escritorio, desde la tapa hacia arriba: continúa el del rack. El cuadro que estaba ahí se reemplaza por el set de 4 de la pared lateral del dormitorio' },
-        { img: 'c_cuadros_esc.jpg', t: 'Simple · Columna de 3 cuadritos de 0,22 × 0,26 en blanco y negro (Lago, Bardas y Villa La Angostura), centrada a la altura de los colgantes para equilibrar la pared' },
+        { img: 'c_cuadros_esc.jpg', t: 'Simple · Columna de 3 cuadritos de 0,22 × 0,26 en blanco y negro, marco fino en Sándalo (Lago, Bardas y Villa La Angostura), centrada a la altura de los colgantes para equilibrar la pared' },
         { img: 'o_ravello.jpg', t: 'Las dos, opción estandarizada · Escritorio Ravello (Dellacasa), 1,40 × 0,50 × h 0,75. Viene en petiribí: consultar a Dellacasa un lustre más claro, tipo Sándalo, como en el modelado', url: 'https://dellacasa.com.ar/producto/office/escritorios/escritorio-ravello/' },
         { img: 'c_mapa_neuquen.jpg', t: 'Las dos · Mapa de la provincia de Neuquén en relieve detrás del TV: capas de MDF de 3 mm laqueado crudo, caladas a láser, con los ríos Limay y Neuquén, los lagos y los volcanes grabados' },
         { img: 'c_rack_a.jpg', t: 'Completa · Rack TV giratorio con varillado, marco sobre la viga y laterales en melamina lisa Sándalo' },
@@ -97,7 +101,7 @@ module.exports = {
         { img: 'o_italian.webp', t: 'Las dos, opción 2 · Mesas Italian (Antequera) en dorado: Ø 0,50 × h 0,50 y Ø 0,40 × h 0,65', url: 'https://antequeramuebles.com.ar/productos/2026-mesa-italian-zf1m6/' },
         { img: 'c_almohadones.jpg', t: 'Completa · Almohadones en panne verde inglés y lima en el sofá, y uno lima en cada sillón' },
         { img: 'c_cuadro_traful.jpg', t: 'Completa · Cuadro horizontal sobre el sofá: Lago Traful en blanco y negro, una imagen de agua que transmite calma' },
-        { img: 'c_cuadros_living_b.jpg', t: 'Simple · Dos cuadros: mapa del Lago Nahuel Huapi con Villa La Angostura y, al lado, el muelle del lago en blanco y negro' },
+        { img: 'c_cuadros_living_b.jpg', t: 'Simple · Dos cuadros con marco fino en Sándalo: mapa del Lago Nahuel Huapi con Villa La Angostura y, al lado, el muelle del lago en blanco y negro' },
         { img: 'c_cortina_gasa.jpg', t: 'Las dos · Voile Trevira CS con textura de gasa de lino, en dos paños que abren desde el centro: liviano, lavable e ignífugo (apto hotel). Deja ver el balcón' },
         { img: 'c_persiana.jpg', t: 'Las dos · Persiana exterior de aluminio en ventana y balcón, para oscurecer del todo (a confirmar con el consorcio)' }
       ],
@@ -125,9 +129,6 @@ module.exports = {
 
   // variantes dentro de cada opción (botones sobre la imagen)
   variantes: {
-    'Dormitorio': {
-      A: { t: 'Ver', a: 'Mesas Hanoi', as: 'Sándalo', opts: [{ img: 'A_dorm_calvin.jpg', n: 'Calvin II', s: 'C-Home' }] },
-      B: { t: 'Ver', a: 'Mesas Hanoi', as: 'Sándalo', opts: [{ img: 'B_dorm_calvin.jpg', n: 'Calvin II', s: 'C-Home' }] } },
     'Escritorio y rack TV': {
       A: { t: 'Ver', a: 'Silla 687', as: 'a medida', opts: [{ img: 'A_esc_oslo.jpg', n: 'Silla Oslo', s: 'variante' }, { img: 'A_esc_ravello.jpg', n: 'Ravello', s: 'escritorio' }] },
       B: { t: 'Ver', a: 'Silla 687', as: 'a medida', opts: [{ img: 'B_esc_oslo.jpg', n: 'Silla Oslo', s: 'variante' }, { img: 'B_esc_ravello.jpg', n: 'Ravello', s: 'escritorio' }] } },

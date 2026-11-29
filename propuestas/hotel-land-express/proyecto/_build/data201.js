@@ -14,7 +14,7 @@ module.exports = {
         '<b>Tapizados:</b> respaldo alto en panne verde inglés; sofá y sillones en tonos neutros, con almohadones verdes y lima.',
         '<b>Mobiliario:</b> varillado en Sándalo en el respaldo, rack TV giratorio que separa dormitorio y living, escritorio a medida con tapa en Safari y varillado, sofá y sillones nuevos y mesas de luz Calvin.',
         '<b>Iluminación:</b> gargantas LED de luz cálida en la pared de la cama, en las cortinas y en el pasillo de ingreso.',
-        '<b>Cuadros:</b> fotos de Neuquén en blanco y negro con marco negro fino; en el living, el Lago Traful con passepartout.',
+        '<b>Cuadros:</b> fotos de Neuquén en blanco y negro con marco fino en Sándalo; en el living, el Lago Traful con passepartout.',
         '<b>Cortinas:</b> blackout en blanco roto en el dormitorio, hasta el cielo raso; en el living, voile con textura de gasa en dos paños y persiana exterior de aluminio.'
       ] },
     { z: 'Opción B', t: 'Simple',
@@ -72,7 +72,7 @@ module.exports = {
       ] },
 
     { zona: 'Escritorio y rack TV', img: 'A_esc.jpg', ar: R, alt: AB('A_esc.jpg', 'B_esc.jpg'), zt: 'Qué cambia', st: 'Escritorio y rack TV',
-      items: ['<b>Completa:</b> rack giratorio alto con varillado, que sigue sobre la pared del escritorio.', '<b>Simple:</b> rack bajo en Safari y Sándalo, a la altura del escritorio, con la placa recortada al contorno del TV, y columna de 3 cuadritos con marco Sándalo junto a los colgantes.', 'En las dos: el mismo escritorio (a medida o Ravello), dos colgantes Milan a distinta altura, dos opciones de silla, el set de 6 cuadros de Neuquén en la pared lateral (marco negro en la completa, Sándalo en la simple) y el mapa de Neuquén en relieve detrás del TV.'],
+      items: ['<b>Completa:</b> rack giratorio alto con varillado, que sigue sobre la pared del escritorio.', '<b>Simple:</b> rack bajo en Safari y Sándalo, a la altura del escritorio, con la placa recortada al contorno del TV, y columna de 3 cuadritos con marco Sándalo junto a los colgantes.', 'En las dos: el mismo escritorio (a medida o Ravello), dos colgantes Milan a distinta altura, dos opciones de silla, el set de 6 cuadros de Neuquén en la pared lateral con marco fino en Sándalo y el mapa de Neuquén en relieve detrás del TV.'],
       pins: [
         { img: 'o_milan.jpg', t: 'Las dos · Colgantes Milan (Kolor Iluminación), Ø 0,12 × 0,18, negro con detalles cobre. Dos unidades a distinta altura' },
         { img: 'o_colgante.jpg', t: 'Alternativa · Colgante Rain (Indigo Lumières) en dorado, el de la propuesta anterior', url: 'https://indigolumieres.com/productos/rain/' },
@@ -80,8 +80,8 @@ module.exports = {
         { img: 'o_oslo.webp', t: 'Las dos, opción 2 · Silla Oslo (Antequera), 0,48 × 0,48 × h 0,78, lenga lustrada y asiento tapizado', url: 'https://antequeramuebles.com.ar/productos/silla-oslo/' },
         { img: 'c_escritorio_a.jpg', t: 'Las dos · Escritorio a medida: tapa en melamina Safari (Faplac, verde oliva) y pata cilindro en Sándalo' },
         { img: 'c_varillado_esc.jpg', t: 'Completa · Varillado Sándalo sobre la pared del escritorio, desde la tapa hacia arriba: continúa el del rack' },
-        { img: 'c_cuadros.jpg', t: 'Completa · Set de 6 cuadros de Neuquén en blanco y negro en la pared lateral, marco negro fino' },
-        { img: 'c_cuadros_b.jpg', t: 'Simple · El mismo set de 6 cuadros en la pared lateral, con marco fino en Sándalo y passepartout crudo' },
+        { img: 'c_cuadros.jpg', t: 'Completa · Set de 6 cuadros de Neuquén en blanco y negro en la pared lateral, marco fino en Sándalo' },
+        { img: 'c_cuadros_b.jpg', t: 'Simple · El mismo set de 6 cuadros en la pared lateral, mismo marco Sándalo, con passepartout crudo' },
         { img: 'c_cuadros_esc.jpg', t: 'Simple · Columna de 3 cuadritos de 0,22 × 0,26 en blanco y negro, marco fino en Sándalo (Lago, Bardas y Villa La Angostura), centrada a la altura de los colgantes para equilibrar la pared' },
         { img: 'o_ravello.jpg', t: 'Las dos, opción estandarizada · Escritorio Ravello (Dellacasa), 1,40 × 0,50 × h 0,75. Viene en petiribí: consultar a Dellacasa un lustre más claro, tipo Sándalo, como en el modelado', url: 'https://dellacasa.com.ar/producto/office/escritorios/escritorio-ravello/' },
         { img: 'c_mapa_neuquen.jpg', t: 'Las dos · Mapa de la provincia de Neuquén en relieve detrás del TV: capas de MDF de 3 mm laqueado crudo, caladas a láser, con los ríos Limay y Neuquén, los lagos y los volcanes grabados' },
@@ -103,7 +103,7 @@ module.exports = {
         { img: 'o_nina.webp', t: 'Las dos · Mesas ratonas Nina (Antequera), 1,05 × 0,90 en verde Safari y 0,59 × 0,65 en dorado', url: 'https://antequeramuebles.com.ar/productos/mesa-centro-nina-15i0t/' },
         { img: 'o_italian.webp', t: 'Las dos, opción 2 · Mesas Italian (Antequera) en dorado: Ø 0,50 × h 0,50 y Ø 0,40 × h 0,65', url: 'https://antequeramuebles.com.ar/productos/2026-mesa-italian-zf1m6/' },
         { img: 'c_almohadones.jpg', t: 'Completa · Almohadones en panne verde inglés y lima en el sofá, y uno lima en cada sillón' },
-        { img: 'c_cuadro_traful.jpg', t: 'Completa · Cuadro horizontal sobre el sofá: Lago Traful en blanco y negro con passepartout blanco y marco negro fino, una imagen de agua que transmite calma' },
+        { img: 'c_cuadro_traful.jpg', t: 'Completa · Cuadro horizontal sobre el sofá: Lago Traful en blanco y negro con passepartout blanco y marco fino en Sándalo, una imagen de agua que transmite calma' },
         { img: 'c_cortina_gasa.jpg', t: 'Las dos · Voile Trevira CS con textura de gasa de lino, en dos paños que abren desde el centro: liviano, lavable e ignífugo (apto hotel). Deja ver el balcón' },
         { img: 'c_persiana.jpg', t: 'Las dos · Persiana exterior de aluminio en ventana y balcón, para oscurecer del todo (a confirmar con el consorcio)' }
       ],

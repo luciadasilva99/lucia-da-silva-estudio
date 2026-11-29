@@ -10,22 +10,22 @@ module.exports = {
     { z: 'Opción A', t: 'Completa',
       p: 'Renovamos la suite completa: respaldo nuevo, varillado de madera, luz indirecta y mobiliario nuevo en el living.',
       items: [
-        'Paredes empapeladas con papel Muresco Colección 137 Room, Lienzo Pampa 7866/1 (rollo 0,52 × 10 m).',
-        'Respaldo alto tapizado en panne verde inglés, con varillado en melamina Sándalo (Faplac).',
-        'Gargantas LED de luz cálida en la pared de la cama, en las cortinas y en el pasillo de ingreso.',
-        'Rack TV giratorio con varillado en Sándalo, que separa dormitorio y living.',
-        'Sofá y sillones individuales nuevos, en tonos neutros.',
-        'Escritorio a medida con varillado sobre la pared, en diálogo con el rack.',
-        'Blackout en el dormitorio hasta el cielo raso; en el living, voile con textura de gasa en dos paños y persiana exterior de aluminio.'
+        '<b>Paredes:</b> todas empapeladas con papel Muresco Colección 137 Room, Lienzo Pampa 7866/1 (rollo 0,52 × 10 m).',
+        '<b>Tapizados:</b> respaldo alto en panne verde inglés; sofá y sillones en tonos neutros, con almohadones verdes y lima.',
+        '<b>Mobiliario:</b> varillado en Sándalo en el respaldo, rack TV giratorio que separa dormitorio y living, escritorio a medida con varillado, sofá y sillones nuevos y mesas de luz Calvin.',
+        '<b>Iluminación:</b> gargantas LED de luz cálida en la pared de la cama, en las cortinas y en el pasillo de ingreso.',
+        '<b>Cuadros:</b> fotos de Neuquén en blanco y negro con marco negro fino; en el living, el Lago Traful con passepartout.',
+        '<b>Cortinas:</b> blackout en el dormitorio hasta el cielo raso; en el living, voile con textura de gasa en dos paños y persiana exterior de aluminio.'
       ] },
     { z: 'Opción B', t: 'Simple',
       p: 'Conservamos la estructura existente y la renovamos con papel, pintura, tapizados y piezas puntuales.',
       items: [
-        'Papel Muresco Cumaru 3112 en la pared de la cama (crema, oliva claro y celeste agua) y el resto de las paredes pintadas en un tono piedra clara sacado del mismo papel.',
-        'Respaldo y sommier retapizados en tela beige, almohadones y pie de cama en panne verde oliva, apliques dorados y mesas de luz Calvin en Sándalo.', 'Un cuadro delicado sobre la cama y el resto de los cuadros con el mismo marco fino en Sándalo.',
-        'Rack TV bajo en Sándalo, a la altura del escritorio, con la placa recortada al contorno del TV.',
-        'Living: la pared de los sillones empapelada con el mismo Cumaru 3112 hasta el ingreso, sin cuadros, y sillones existentes retapizados en la misma tela beige de la cama.',
-        'El mismo escritorio (a medida o Ravello), las mismas cortinas y la persiana.'
+        '<b>Paredes:</b> papel Muresco Cumaru 3112 (crema, oliva claro y celeste agua) en la pared de la cama y en la pared de los sillones, del living hasta el ingreso. El resto, pintado en un tono piedra clara sacado del mismo papel.',
+        '<b>Tapizados:</b> respaldo, sommier y sillones existentes retapizados en la misma tela beige; almohadones y pie de cama en panne verde oliva.',
+        '<b>Mobiliario:</b> mesas de luz Calvin en Sándalo, rack TV bajo en Sándalo a la altura del escritorio, y el mismo escritorio (a medida o Ravello).',
+        '<b>Iluminación:</b> apliques de pared en dorado envejecido a cada lado de la cama.',
+        '<b>Cuadros:</b> uno delicado sobre la cama y el resto con el mismo marco fino en Sándalo; en el living, sin cuadros para no cargar el papel.',
+        '<b>Cortinas:</b> las mismas de la opción completa, blackout, voile y persiana.'
       ] }
   ],
 

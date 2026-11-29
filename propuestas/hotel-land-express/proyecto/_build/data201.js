@@ -12,7 +12,7 @@ module.exports = {
       items: [
         '<b>Paredes:</b> todas empapeladas con papel Muresco Colección 137 Room, Lienzo Pampa 7866/1 (rollo 0,52 × 10 m).',
         '<b>Tapizados:</b> respaldo alto en panne verde inglés; sofá y sillones en tonos neutros, con almohadones verdes y lima.',
-        '<b>Mobiliario:</b> varillado en Sándalo en el respaldo, rack TV giratorio que separa dormitorio y living, escritorio a medida con varillado, sofá y sillones nuevos y mesas de luz Calvin.',
+        '<b>Mobiliario:</b> varillado en Sándalo en el respaldo, rack TV giratorio que separa dormitorio y living, escritorio a medida con tapa en Safari y varillado, sofá y sillones nuevos y mesas de luz Calvin.',
         '<b>Iluminación:</b> gargantas LED de luz cálida en la pared de la cama, en las cortinas y en el pasillo de ingreso.',
         '<b>Cuadros:</b> fotos de Neuquén en blanco y negro con marco negro fino; en el living, el Lago Traful con passepartout.',
         '<b>Cortinas:</b> blackout en blanco roto en el dormitorio, hasta el cielo raso; en el living, voile con textura de gasa en dos paños y persiana exterior de aluminio.'
@@ -22,7 +22,7 @@ module.exports = {
       items: [
         '<b>Paredes:</b> papel Muresco Cumaru 3112 (crema, oliva claro y celeste agua) en la pared de la cama y en la pared de los sillones, del living hasta el ingreso. El resto, pintado en un tono piedra clara sacado del mismo papel.',
         '<b>Tapizados:</b> respaldo, sommier y sillones existentes retapizados en la misma tela beige; almohadones y pie de cama en panne verde oliva.',
-        '<b>Mobiliario:</b> mesas de luz Calvin en Sándalo, rack TV bajo en Sándalo a la altura del escritorio, y el mismo escritorio (a medida o Ravello).',
+        '<b>Mobiliario:</b> mesas de luz Calvin en Sándalo, rack TV bajo en Safari y Sándalo a la altura del escritorio, y el mismo escritorio (a medida o Ravello).',
         '<b>Iluminación:</b> apliques de pared en dorado envejecido a cada lado de la cama.',
         '<b>Cuadros:</b> uno delicado sobre la cama y el resto con el mismo marco fino en Sándalo; en el living, sin cuadros para no cargar el papel.',
         '<b>Cortinas:</b> las mismas de la opción completa: blackout en blanco roto, voile y persiana.'
@@ -56,7 +56,8 @@ module.exports = {
         { img: 'c_led.jpg', t: 'Completa · Gargantas LED de luz cálida: pared de la cama, cortinas y pasillo de ingreso' },
         { img: 'tx_cumaru.jpg', t: 'Simple · Papel Muresco Cumaru 3112 en la pared de la cama: geométrico en crema, oliva claro y celeste agua' },
         { img: 'sw_pared_b.jpg', t: 'Simple · Resto de las paredes en piedra clara, uno de los tonos del mismo papel; molduras y cielo raso en blanco tiznado' },
-        { img: 'c_aplique_a.jpg', t: 'Completa · Apliques de pared con globo blanco, uno a cada lado de la cama' },
+        { img: 'o_orbita.jpg', t: 'Completa · Apliques de pared Órbita L dorado (Luminocity), globo de vidrio opal Ø 0,18, E27 con lámpara cálida', url: 'https://luminocity.com.ar/productos/orbita-l-dorado-7mmlb/' },
+        { img: 'c_aplique_a.jpg', t: 'Completa · Uno a cada lado de la cama, sobre el varillado, a 1,15 m' },
         { img: 'c_pie_cama_a.jpg', t: 'Completa · Pie de cama y almohadones en panne lima sobre el cubrecama' },
         { img: 'c_mesa_luz.jpg', t: 'Completa · Mesas de luz Calvin II (C-Home), 0,70 × 0,45 × h 0,70, laqueadas con estructura de metal negro' },
         { img: 'o_calvin.jpg', t: 'Simple · Mesas de luz Calvin II (C-Home) en melamina Sándalo, con estructura de metal negro', url: 'https://www.c-home.com.ar/productos/mesa-de-luz-cattelan-p7w51/' },
@@ -71,21 +72,21 @@ module.exports = {
       ] },
 
     { zona: 'Escritorio y rack TV', img: 'A_esc.jpg', ar: R, alt: AB('A_esc.jpg', 'B_esc.jpg'), zt: 'Qué cambia', st: 'Escritorio y rack TV',
-      items: ['<b>Completa:</b> rack giratorio alto con varillado, que sigue sobre la pared del escritorio.', '<b>Simple:</b> rack bajo en Sándalo, a la altura del escritorio, con la placa recortada al contorno del TV, y columna de 3 cuadritos con marco Sándalo junto a los colgantes.', 'En las dos: el mismo escritorio (a medida o Ravello), dos colgantes Milan a distinta altura, dos opciones de silla, el set de 6 cuadros de Neuquén en la pared lateral (marco negro en la completa, Sándalo en la simple) y el mapa de Neuquén en relieve detrás del TV.'],
+      items: ['<b>Completa:</b> rack giratorio alto con varillado, que sigue sobre la pared del escritorio.', '<b>Simple:</b> rack bajo en Safari y Sándalo, a la altura del escritorio, con la placa recortada al contorno del TV, y columna de 3 cuadritos con marco Sándalo junto a los colgantes.', 'En las dos: el mismo escritorio (a medida o Ravello), dos colgantes Milan a distinta altura, dos opciones de silla, el set de 6 cuadros de Neuquén en la pared lateral (marco negro en la completa, Sándalo en la simple) y el mapa de Neuquén en relieve detrás del TV.'],
       pins: [
         { img: 'o_milan.jpg', t: 'Las dos · Colgantes Milan (Kolor Iluminación), Ø 0,12 × 0,18, negro con detalles cobre. Dos unidades a distinta altura' },
         { img: 'o_colgante.jpg', t: 'Alternativa · Colgante Rain (Indigo Lumières) en dorado, el de la propuesta anterior', url: 'https://indigolumieres.com/productos/rain/' },
         { img: 'o_687.webp', t: 'Las dos · Silla Simet 687, 0,52 × 0,59 × h 0,765, estructura dorada, tapizado Pana Donn antimancha color arena', url: 'https://simet.com.ar/silla687/' },
         { img: 'o_oslo.webp', t: 'Las dos, opción 2 · Silla Oslo (Antequera), 0,48 × 0,48 × h 0,78, lenga lustrada y asiento tapizado', url: 'https://antequeramuebles.com.ar/productos/silla-oslo/' },
-        { img: 'c_escritorio_a.jpg', t: 'Las dos · Escritorio a medida: tapa en melamina lisa verde oliva y pata cilindro en Sándalo (Faplac)' },
+        { img: 'c_escritorio_a.jpg', t: 'Las dos · Escritorio a medida: tapa en melamina Safari (Faplac, verde oliva) y pata cilindro en Sándalo' },
         { img: 'c_varillado_esc.jpg', t: 'Completa · Varillado Sándalo sobre la pared del escritorio, desde la tapa hacia arriba: continúa el del rack' },
         { img: 'c_cuadros.jpg', t: 'Completa · Set de 6 cuadros de Neuquén en blanco y negro en la pared lateral, marco negro fino' },
         { img: 'c_cuadros_b.jpg', t: 'Simple · El mismo set de 6 cuadros en la pared lateral, con marco fino en Sándalo y passepartout crudo' },
         { img: 'c_cuadros_esc.jpg', t: 'Simple · Columna de 3 cuadritos de 0,22 × 0,26 en blanco y negro, marco fino en Sándalo (Lago, Bardas y Villa La Angostura), centrada a la altura de los colgantes para equilibrar la pared' },
         { img: 'o_ravello.jpg', t: 'Las dos, opción estandarizada · Escritorio Ravello (Dellacasa), 1,40 × 0,50 × h 0,75. Viene en petiribí: consultar a Dellacasa un lustre más claro, tipo Sándalo, como en el modelado', url: 'https://dellacasa.com.ar/producto/office/escritorios/escritorio-ravello/' },
         { img: 'c_mapa_neuquen.jpg', t: 'Las dos · Mapa de la provincia de Neuquén en relieve detrás del TV: capas de MDF de 3 mm laqueado crudo, caladas a láser, con los ríos Limay y Neuquén, los lagos y los volcanes grabados' },
-        { img: 'c_rack_a.jpg', t: 'Completa · Rack TV giratorio con varillado, marco sobre la viga y laterales en melamina lisa Sándalo' },
-        { img: 'c_rack_b.jpg', t: 'Simple · Rack bajo en melamina lisa Sándalo: a la altura del escritorio, estante a cada lado con división central (por ahí sube el caño del giro) y placa recortada al contorno del TV' }
+        { img: 'c_rack_a.jpg', t: 'Completa · Rack TV giratorio con varillado, marco sobre la viga y laterales en melamina lisa Sándalo; placa detrás del TV en Safari (Faplac)' },
+        { img: 'c_rack_b.jpg', t: 'Simple · Rack bajo en melamina Safari con tapa Sándalo (Faplac): a la altura del escritorio, estante a cada lado con división central (por ahí sube el caño del giro) y placa recortada al contorno del TV' }
       ],
       alts: [
       ] },
@@ -114,6 +115,7 @@ module.exports = {
     { zona: 'Vanity, antebaño y coffee', img: 'A_vanity.jpg', ar: R, alt: AB('A_vanity.jpg', 'B_vanity.jpg'), zt: 'Qué cambia', st: 'Vanity y antebaño',
       items: ['En las dos: vinilo con marco dorado finito en los espejos del vanity y del antebaño.', 'Banqueta a medida de 0,70 o puff Iron (Dellacasa), los dos entran en el nicho del vanity (0,85).', 'Coffee station en melamina Lino Chiaro (Faplac).'],
       pins: [
+        { img: 'c_vanity_safari.jpg', t: 'Completa · Mesada del vanity en melamina Safari (Faplac), el mismo verde oliva de la tapa del escritorio' },
         { img: 'o_vinilo.jpg', t: 'Las dos · Vinilo marco dorado de 12 mm sobre los espejos del vanity y del antebaño' },
         { img: 'c_banqueta.jpg', t: 'Las dos · Banqueta a medida de 0,70 de ancho, tapizada (Tucson Sand en A, Tucson Beige en B). Entra en el nicho del vanity, que mide 0,85' },
         { img: 'o_puff_iron.jpg', t: 'Las dos, opción estandarizada · Puff Iron (Dellacasa), Ø 0,45 × h 0,44, patas de hierro negro', url: 'https://dellacasa.com.ar/producto/living/puff/puff-iron/' },

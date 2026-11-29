@@ -120,7 +120,6 @@ ${D.pasos.map((p, k) => `    <div class="rv" style="--d:${(.1 + k * .15).toFixed
 
 <!-- GRACIAS -->
 <section class="slide" id="gracias">
-  <div class="img bgfull" style="position:absolute; inset:0; background-image:url('img/${D.fondo}');"></div>
   <div class="thx rv" style="--d:.15s">
     <div style="font-weight:700; letter-spacing:.2em; font-size:24px;">¡MUCHAS</div>
     <div style="font-weight:300; letter-spacing:.2em; font-size:24px;">GRACIAS!</div>

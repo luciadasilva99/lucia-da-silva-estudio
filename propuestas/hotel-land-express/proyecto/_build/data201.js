@@ -100,7 +100,7 @@ module.exports = {
         { img: 'o_nina.webp', t: 'Las dos · Mesas ratonas Nina (Antequera), 1,05 × 0,90 en verde Safari y 0,59 × 0,65 en dorado', url: 'https://antequeramuebles.com.ar/productos/mesa-centro-nina-15i0t/' },
         { img: 'o_italian.webp', t: 'Las dos, opción 2 · Mesas Italian (Antequera) en dorado: Ø 0,50 × h 0,50 y Ø 0,40 × h 0,65', url: 'https://antequeramuebles.com.ar/productos/2026-mesa-italian-zf1m6/' },
         { img: 'c_almohadones.jpg', t: 'Completa · Almohadones en panne verde inglés y lima en el sofá, y uno lima en cada sillón' },
-        { img: 'c_cuadro_traful.jpg', t: 'Completa · Cuadro horizontal sobre el sofá: Lago Traful en blanco y negro, una imagen de agua que transmite calma' },
+        { img: 'c_cuadro_traful.jpg', t: 'Completa · Cuadro horizontal sobre el sofá: Lago Traful en blanco y negro con passepartout blanco y marco negro fino, una imagen de agua que transmite calma' },
         { img: 'c_cuadros_living_b.jpg', t: 'Simple · Dos cuadros con marco fino en Sándalo: mapa del Lago Nahuel Huapi con Villa La Angostura y, al lado, el muelle del lago en blanco y negro' },
         { img: 'c_cortina_gasa.jpg', t: 'Las dos · Voile Trevira CS con textura de gasa de lino, en dos paños que abren desde el centro: liviano, lavable e ignífugo (apto hotel). Deja ver el balcón' },
         { img: 'c_persiana.jpg', t: 'Las dos · Persiana exterior de aluminio en ventana y balcón, para oscurecer del todo (a confirmar con el consorcio)' }

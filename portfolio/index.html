@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Lucía Da Silva, Diseñadora de Interiores</title>
+<meta name="description" content="Portfolio académico y profesional de Lucía Da Silva, diseñadora de interiores: residencial, comercial y hospitality.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio · Lucía Da Silva">
+<meta property="og:description" content="Diseñadora de Interiores · Portfolio académico y profesional">
+<meta property="og:image" content="https://luciadasilvaestudio.com.ar/portfolio/img/p-01.jpg">
+<meta property="og:url" content="https://luciadasilvaestudio.com.ar/portfolio/">
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "yv9lywlscl");
+  clarity("set", "propuesta", "portfolio");
+  (function(){ var q = new URLSearchParams(location.search), v = q.get("c") || q.get("de"); if (v) clarity("set", "visitante", v.toLowerCase()); })();
+</script>
+<style>
+  :root { --ink:#211C16; --soft:#6f675e; --clay:#6B4530; --bg:#F3EEE4; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body {
+    background:#EAE1D1 url('/assets/images/materiales/lino.webp') center/600px;
+    color:var(--ink); font-family:'Jost', sans-serif; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .top {
+    height:64px; flex:none; display:flex; align-items:center; justify-content:space-between;
+    padding:0 clamp(16px,3vw,40px);
+  }
+  .top img { height:22px; display:block; }
+  .top a { color:var(--ink); text-decoration:none; }
+  .mono { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  .stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 12px; }
+  #book { margin:0 auto; }
+  .bar {
+    height:64px; flex:none; display:flex; align-items:center; justify-content:center; gap:22px;
+  }
+  .bar button {
+    width:40px; height:40px; border-radius:50%; border:1px solid rgba(33,28,22,.28);
+    background:rgba(251,248,241,.7); color:var(--ink); cursor:pointer; font-size:16px;
+    transition:background .25s;
+  }
+  .bar button:hover { background:#fff; }
+  #count { min-width:80px; text-align:center; }
+  @media (max-width:700px) { .hint { top:70px !important; width:90%; text-align:center; } }
+  .hint { position:fixed; left:50%; top:26px; transform:translateX(-50%); color:var(--soft); transition:opacity .6s; pointer-events:none; }
+
+  /* ---- páginas ---- */
+  .page { background:#fff; overflow:hidden; container-type:inline-size; }
+  .page > img.full { width:100%; height:100%; object-fit:cover; display:block; }
+  .pg { position:relative; width:100%; height:100%; container-type:inline-size; background:#fff; }
+  .pg .num { position:absolute; right:7.6cqw; bottom:4.6cqw; font-size:1.9cqw; font-weight:300; color:#444; }
+  .pg .foot { position:absolute; left:8cqw; bottom:4.6cqw; font-size:1.55cqw; font-weight:300; color:#555; }
+  .pg .foot b { font-weight:300; margin-right:1.4cqw; }
+
+  /* índice */
+  .indice { padding:18cqw 10cqw 0; }
+  .indice h2 { font-weight:300; font-size:3.4cqw; margin-bottom:6cqw; }
+  .indice li { list-style:none; display:flex; justify-content:space-between; font-weight:300; font-size:2.1cqw; color:#555; margin-bottom:2.9cqw; }
+  .indice li.new { color:var(--clay); }
+
+  /* proyecto: página de texto */
+  .ptext { padding:20cqw 15cqw 0; }
+  .ptext h2 { font-weight:300; font-size:6.4cqw; letter-spacing:.02em; line-height:1; text-transform:uppercase; }
+  .ptext .sub { font-size:1.6cqw; margin-top:.8cqw; }
+  .ptext .loc { font-size:2.3cqw; margin-top:5cqw; }
+  .ptext p { font-size:2.2cqw; line-height:1.45; color:#8b8b8b; font-weight:300; margin-top:4.5cqw; }
+  .ptext figure { margin-top:5cqw; }
+  .ptext figure img { width:100%; display:block; }
+  .ptext figure.swatch img { width:26cqw; aspect-ratio:1; object-fit:cover; }
+  .ptext figcaption { font-size:1.6cqw; color:#777; margin-top:1.2cqw; font-weight:300; }
+
+  /* proyecto: página de imágenes */
+  .pimg { display:flex; flex-direction:column; justify-content:center; gap:4cqw; padding:8cqw 8cqw 12cqw; }
+  .pimg img { width:100%; display:block; }
+  .pimg.tall { padding:0; }
+  .pimg.tall img { height:100%; object-fit:cover; }
+  .pimg .cap { font-size:1.6cqw; color:#777; font-weight:300; margin-top:-2.6cqw; }
+
+  /* parches sobre páginas del PDF (datos de contacto actualizados) */
+  .patched { position:relative; width:100%; height:100%; container-type:inline-size; }
+  .patched > img { width:100%; height:100%; display:block; }
+  .patch { position:absolute; background:#fff; }
+  .contact { position:absolute; font-weight:300; color:#444; font-size:1.95cqw; line-height:1; }
+  .contact div { display:flex; align-items:center; gap:2.2cqw; height:5.8cqw; }
+  .contact svg { width:2cqw; height:2cqw; flex:none; stroke:#555; fill:none; stroke-width:1.6; }
+  .tool { position:absolute; font-weight:400; color:#222; font-size:1.95cqw; white-space:nowrap; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="/"><img src="/assets/images/logo-header-transparent.png" alt="Lucía Da Silva Estudio"></a>
+  <a class="mono" href="mailto:hola@luciadasilvaestudio.com.ar">Contacto</a>
+</header>
+
+<div class="stage"><div id="book"></div></div>
+
+<div class="bar">
+  <button id="prev" aria-label="Página anterior">&larr;</button>
+  <span id="count" class="mono">1 / 1</span>
+  <button id="next" aria-label="Página siguiente">&rarr;</button>
+</div>
+<div class="hint mono" id="hint">Tocá o arrastrá la esquina para pasar de página</div>
+
+<script src="page-flip.js"></script>
+<script>
+const P = '/assets/images/proyectos/';
+const M = '/assets/images/materiales/';
+const FOOT = 'Lucía Da Silva | Diseñadora de Interiores | Portafolio Académico y Profesional';
+
+const ICON = {
+  wa:   '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>',
+  web:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>'
+};
+const CONTACT = `
+  <div>${ICON.wa}+54 9 11 3565 9808</div>
+  <div>${ICON.mail}hola@luciadasilvaestudio.com.ar</div>
+  <div>${ICON.web}luciadasilvaestudio.com.ar</div>`;
+
+// Proyectos nuevos (cada uno ocupa un pliego: texto a la izquierda, imágenes a la derecha)
+const NUEVOS = [
+  { t:'Hotel Land Express', sub:'Interiorismo Integral Hospitality', loc:'Neuquén | 2026',
+    p:'Renovamos 14 habitaciones de hotel a partir de intervenciones puntuales que, sumadas, generaron un antes y un después: cielorraso de junta tomada con molduras, empapelado símil lino en tonos claros y luz cálida en lugar de fría. Los apliques se reemplazaron por spots en el cielorraso, fuera del alcance de la mano, pensando en la durabilidad de un espacio con mucho tránsito.',
+    fig:{src:P+'hotel-land-express/antes.jpg', cap:'Antes'},
+    imgs:[{src:P+'hotel-land-express/despues.jpg'}], tall:true, cap:'Después — Habitación remodelada',
+    idx:'Hotel Land Express - Interiorismo Integral Hospitality' },
+  { t:'MUD', sub:'Propuesta de Interiorismo Comercial', loc:'Madrid | 2024',
+    p:'Un bar abierto de la mañana a la noche en la planta baja de Mudrá, restaurante gourmet a puertas cerradas. Buscamos un espacio ágil y con carácter, con grandes ventanales a la calle y pensado para DJs en vivo. El metal marca el pulso urbano y dialoga con elementos orgánicos que retoman la esencia plant-based de Mudrá. En colaboración con Lic. Ana Giorgini.',
+    fig:{src:P+'mud/planta.jpg', cap:'Planta general'},
+    imgs:[{src:P+'mud/barra.jpg', cap:'Barra'}],
+    idx:'MUD - Asesoría Interiorismo Comercial' },
+  { t:'Terraza', sub:'Interiorismo Integral Residencial', loc:'Neuquén Capital | 2026',
+    p:'Interiorismo integral con obra para un departamento a estrenar. Diseñamos a medida el mueble de ingreso, el rack de TV, el cabecero y un divisor con escritorio para la habitación de huéspedes, en armonía con el mobiliario de los usuarios. Sobre todo buscamos calidez: estética, práctica y funcional. En colaboración con Arq. Clara Tacco.',
+    fig:{src:P+'terraza/dormitorio-principal.jpg', cap:'Dormitorio principal'},
+    imgs:[{src:P+'terraza/living-comedor.jpg', cap:'Living comedor'},{src:P+'terraza/dormitorio-huespedes.jpg', cap:'Dormitorio de huéspedes'}],
+    idx:'Terraza - Interiorismo Integral Residencial' },
+  { t:'3 de Febrero', sub:'Diseño de Mobiliario y Renderizado', loc:'San Isidro, Buenos Aires | 2026',
+    p:'Asesoría para el diseño de mobiliario a medida y el renderizado de toda la casa, buscando un espacio más limpio, funcional y minimalista. La madera y los materiales naturales aportan la calidez que equilibra ese minimalismo. El rack de TV y el cabecero con mesitas de luz sintetizan esa combinación.',
+    fig:{src:P+'3-de-febrero/cocina.jpg', cap:'Cocina'},
+    imgs:[{src:P+'3-de-febrero/living.jpg', cap:'Living'},{src:P+'3-de-febrero/dormitorio-principal.jpg', cap:'Dormitorio principal'}],
+    idx:'3 de Febrero - Mobiliario + Renderizado' },
+  { t:'SA', sub:'Modelado 3D y Renderizado', loc:'Buenos Aires | 2026',
+    p:'Modelado y renderizado exterior para Melben Estudio. Una casa minimalista en diálogo con la naturaleza: un volumen grafito que se aligera con madera en las aberturas y se abre por completo a una galería que conecta living, comedor y cocina con el jardín.',
+    fig:{src:P+'santa-ana/fachada-frontal.jpg', cap:'Fachada frontal'},
+    imgs:[{src:P+'santa-ana/fachada-posterior.jpg', cap:'Fachada posterior'}],
+    idx:'SA - Modelado 3D + Renderizado' },
+  { t:'Alerces', sub:'Asesoría de Interiorismo y Renderizado', loc:'Villa La Angostura | 2025',
+    p:'Asesoramos y renderizamos los ambientes de una residencia vacacional en la cordillera patagónica. Un estilo con acento alpino y calidez de cabaña: maderas cálidas, líneas simples y una atmósfera acogedora para disfrutar frente a la montaña.',
+    fig:{src:M+'nogal.webp', cap:'Nogal', swatch:true},
+    imgs:[{src:P+'alerces/living.jpg', cap:'Living'}],
+    idx:'Alerces - Asesoría + Renderizado' },
+  { t:'Amigó', sub:'Asesoría de Interiorismo Residencial', loc:'Barcelona | 2025',
+    p:'Rediseñamos el dormitorio de una adolescente en plena transición de niña a joven, con un espacio más neutro que acompañe sus cambios. Optimizamos la zona de estudio en un espacio acotado, con una estética clásica y un toque sofisticado, siempre en diálogo con los gustos de la usuaria.',
+    fig:{src:M+'boucle.webp', cap:'Bouclé', swatch:true},
+    imgs:[{src:P+'amigo/dormitorio-juvenil.jpg', cap:'Dormitorio juvenil'}],
+    idx:'Amigó - Asesoría Interiorismo Residencial' },
+  { t:'Arenales', sub:'Diseño de Mobiliario', loc:'Buenos Aires | 2024',
+    p:'Relevamos todo lo que el usuario necesitaba guardar y diseñamos un vestidor a medida: espacio de colgado, cajones, guardado para calzado y compartimentos superiores para maletas. Materiales de la mejor calidad, con una estética nórdica y escandinava.',
+    fig:{src:M+'roble-blanco.webp', cap:'Roble blanco', swatch:true},
+    imgs:[{src:P+'arenales/vestidor.jpg', cap:'Vestidor'}],
+    idx:'Arenales - Diseño de Mobiliario' }
+];
+
+const INDICE_PDF = [
+  ['Currículum Vitae','04'],
+  ['Ecléctica Fusión - Asesoría Interiorismo Residencial','06'],
+  ['Bar Orgánico - Asesoría Interiorismo Comercial','09'],
+  ['VJ - Modelado 3D + Renderizado','13'],
+  ['Dentsply Sirona - Asesoría Interiorismo Comercial','21'],
+  ['SP - Modelado 3D + Renderizado','25'],
+  ['Modular Minimalista - Diseño de Mobiliario','29'],
+  ['Caracol - Asesoría Interiorismo Residencial','33'],
+  ['Revear - Asesoría Interiorismo Comercial','37']
+];
+const pad = n => String(n).padStart(2,'0');
+const FIRST_NEW = 39; // número impreso de la primera página nueva
+
+const pages = [];
+const img = n => `<img class="full" src="img/p-${pad(n)}.jpg" alt="Página ${n-1}" draggable="false">`;
+
+for (let n = 1; n <= 39; n++) {
+  if (n === 3) {
+    const li = INDICE_PDF.map(([a,b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('') +
+      NUEVOS.map((x,i) => `<li class="new"><span>${x.idx}</span><span>${pad(FIRST_NEW + i*2)}</span></li>`).join('');
+    pages.push(`<div class="pg indice"><h2>ÍNDICE</h2><ul>${li}</ul><span class="num">02</span></div>`);
+  } else if (n === 5) {
+    // CV: contacto y herramientas actualizados
+    pages.push(`<div class="patched">${img(5)}
+      <div class="patch" style="left:8%;top:33.3%;width:40%;height:12%"></div>
+      <div class="contact" style="left:9.3%;top:33.8%">${CONTACT}</div>
+      <div class="patch" style="left:56%;top:45.9%;width:30%;height:2.6%"></div>
+      <div class="tool" style="left:57%;top:46.2%">SketchUp, Enscape &amp; V-Ray</div>
+    </div>`);
+  } else {
+    pages.push(img(n));
+  }
+}
+
+NUEVOS.forEach((x, i) => {
+  const a = FIRST_NEW + i*2, b = a + 1;
+  const fig = x.fig ? `<figure class="${x.fig.swatch?'swatch':''}"><img src="${x.fig.src}" alt="${x.fig.cap}" draggable="false"><figcaption>${x.fig.cap}</figcaption></figure>` : '';
+  pages.push(`<div class="pg ptext"><h2>${x.t}</h2><div class="sub">${x.sub}</div><div class="loc">${x.loc}</div><p>${x.p}</p>${fig}<span class="num">${pad(a)}</span></div>`);
+  const ims = x.imgs.map(m => `<img src="${m.src}" alt="${m.cap||x.t}" draggable="false">${m.cap && !x.tall ? `<div class="cap">${m.cap}</div>`:''}`).join('');
+  pages.push(`<div class="pg pimg ${x.tall?'tall':''}">${ims}<span class="foot"${x.tall?' style="color:#fff"':''}><b>${pad(b)}</b>${x.tall ? x.cap : FOOT}</span></div>`);
+});
+
+// contratapa con datos actualizados (el parche copia la textura de más abajo de la misma página)
+pages.push(`<div class="patched">${img(40)}
+  <div class="patch" style="left:9%;top:8.3%;width:45%;height:13.5%;background:url(img/p-40.jpg) no-repeat;background-size:1100% 740.7%;background-position:9.9% 36%"></div>
+  <div class="contact" style="left:11%;top:8.6%">${CONTACT}</div>
+</div>`);
+
+const book = document.getElementById('book');
+book.innerHTML = pages.map((h, i) =>
+  `<div class="page"${i===0||i===pages.length-1?' data-density="hard"':''}>${h}</div>`).join('');
+
+// tamaño: que el libro entre entero en la pantalla
+const RATIO = 612/792;
+function fit() {
+  const st = document.querySelector('.stage');
+  const h = st.clientHeight - 16, w = st.clientWidth - 8;
+  const single = w < 700;
+  let pw = Math.min(h * RATIO, single ? w : w / 2);
+  book.style.width = Math.floor(single ? pw : pw * 2) + 'px';
+  book.style.height = Math.floor(pw / RATIO) + 'px';
+  return { pw: Math.floor(pw), single };
+}
+const f = fit();
+const flip = new St.PageFlip(book, {
+  width: f.pw, height: Math.floor(f.pw / RATIO), size: 'fixed',
+  showCover: true, usePortrait: f.single, maxShadowOpacity: 0.35,
+  mobileScrollSupport: false, flippingTime: 800
+});
+flip.loadFromHTML(book.querySelectorAll('.page'));
+
+const count = document.getElementById('count');
+const total = pages.length;
+function upd() { count.textContent = (flip.getCurrentPageIndex() + 1) + ' / ' + total; }
+flip.on('flip', () => { upd(); document.getElementById('hint').style.opacity = 0; });
+upd();
+document.getElementById('prev').onclick = () => flip.flipPrev();
+document.getElementById('next').onclick = () => flip.flipNext();
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') flip.flipNext();
+  if (e.key === 'ArrowLeft') flip.flipPrev();
+});
+setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
+
+// al girar el celular o cambiar el tamaño de la ventana, se rearma
+// (solo si cambia el ancho: en el celular la barra del navegador cambia el alto al hacer scroll)
+let lastW = innerWidth, rt;
+addEventListener('resize', () => {
+  clearTimeout(rt);
+  rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 40) location.reload(); }, 400);
+});
+</script>
+</body>
+</html>

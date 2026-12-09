@@ -67,7 +67,10 @@
   /* lámpara y vela (fotos sin fondo), con sombra sobre el yute; solo en pantallas anchas */
   .lamp, .candle { position:absolute; display:none; transition:left .8s cubic-bezier(.4,0,.2,1), top .8s; }
   .wide .lamp, .wide .candle { display:block; }
-  .lamp { filter:drop-shadow(22px 30px 16px rgba(30,18,8,.42)) drop-shadow(4px 6px 4px rgba(30,18,8,.3)); }
+  .lamp { z-index:4; pointer-events:none; transform-origin:84% 50%; transform:rotate(24deg);
+    transition:left .8s cubic-bezier(.4,0,.2,1), top .8s, opacity .7s ease;
+    filter:drop-shadow(26px 34px 18px rgba(30,18,8,.4)) drop-shadow(5px 7px 5px rgba(30,18,8,.28)); }
+  .lamp.ghost { opacity:0; }
   .candle img { width:100%; display:block; position:relative; filter:drop-shadow(10px 14px 10px rgba(30,18,8,.42)) drop-shadow(2px 3px 2px rgba(30,18,8,.3)); }
   .candle::before { content:''; position:absolute; inset:-55%; border-radius:50%;
     background:radial-gradient(circle, rgba(255,196,110,.42) 0, rgba(255,180,90,.16) 32%, rgba(255,170,80,0) 62%); mix-blend-mode:screen; animation:glow 3.2s ease-in-out infinite; }
@@ -76,7 +79,7 @@
   /* luz cálida de lámpara que cae sobre las hojas desde arriba a la izquierda, y se apaga hacia abajo a la derecha */
   .light { position:fixed; inset:0; pointer-events:none; z-index:3;
     background:
-      radial-gradient(ellipse 85% 95% at var(--lx,32%) var(--ly,22%), rgba(255,232,196,.55) 0, rgba(250,222,184,.35) 30%, rgba(205,178,145,.3) 65%, rgba(130,100,70,.42) 100%);
+      radial-gradient(ellipse 60% 78% at var(--lx,45%) var(--ly,45%), rgba(255,236,204,.5) 0, rgba(250,222,184,.32) 35%, rgba(205,178,145,.32) 68%, rgba(130,100,70,.45) 100%);
     mix-blend-mode:multiply; }
   .no-anim #bookwrap { transition:none !important; }
   @media (prefers-reduced-motion:reduce) { #bookwrap { transition:none; } }
@@ -189,11 +192,12 @@
   <!-- escena de mesa: viñeta, lámpara (vista desde arriba) y vela; no cambia el tamaño del libro -->
   <div class="desk" aria-hidden="true">
     <div class="vignette"></div>
-<img class="lamp" src="img/mesa/lampara.webp" alt="" draggable="false">
     <div class="candle"><img src="img/mesa/vela.webp" alt="" draggable="false"></div>
   </div>
   <div id="bookwrap"><div id="book"></div></div>
   <div class="light" aria-hidden="true"></div>
+  <!-- lámpara por encima del libro: visible con el libro cerrado; al abrirlo se vuelve transparente y queda su luz -->
+  <img class="lamp" src="img/mesa/lampara.webp" alt="" draggable="false">
   <div class="help" id="help">
     <svg viewBox="0 0 64 44" aria-hidden="true">
       <g class="hand" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -456,20 +460,23 @@ function placeDesk(closed) {
   const vis = closed ? f.pw : f.pw * 2;              // ancho visible del libro (cerrado = una hoja)
   const L = (sw - vis) / 2, R = L + vis;
   const lamp = document.querySelector('.lamp'), candle = document.querySelector('.candle');
-  // lámpara: foto de 900x331; la pantalla está a la derecha (≈84% del ancho, mitad de alto)
-  const lw = Math.round(bh * 0.98), lh = lw * 331 / 900, shadeR = lw * 0.105;
-  const sx = L - shadeR - 26, sy = top + bh * 0.24;        // centro de la pantalla, junto al borde del libro
+  // lámpara: foto de 900x331, pantalla a la derecha (≈84% del ancho). Girada en diagonal desde arriba a la izquierda,
+  // con la pantalla sobre la esquina superior izquierda del libro, apuntando al centro de la hoja.
+  const lw = Math.round(bh * 0.98), lh = lw * 331 / 900;
+  const shadeR = lw * 0.105, sx = L - shadeR * 0.5, sy = top + bh * 0.33;
   lamp.style.width = lw + 'px';
   lamp.style.left = (sx - lw * 0.84) + 'px';
   lamp.style.top = (sy - lh * 0.5) + 'px';
-  // vela: ~9 cm de diámetro en escala con la hoja (21 cm)
-  const cw = Math.round(f.pw * 0.42), cx = R + cw * 0.5 + 18, cy = top + bh * 0.78;
+  lamp.classList.toggle('ghost', !closed);
+  // vela: ~9 cm de diámetro en escala con la hoja; centrada en el espacio libre a la derecha y a media altura del libro
+  const cw = Math.round(f.pw * 0.42);
+  const cx = Math.max(R + cw * 0.5 + 18, R + (sw - R) / 2), cy = top + bh * 0.5;
   candle.style.width = cw + 'px';
   candle.style.left = (cx - cw / 2) + 'px';
   candle.style.top = (cy - cw / 2) + 'px';
   const light = document.querySelector('.light');
-  light.style.setProperty('--lx', ((L + vis * 0.2) / sw * 100) + '%');
-  light.style.setProperty('--ly', ((top + bh * 0.25) / sh * 100) + '%');
+  light.style.setProperty('--lx', ((L + vis * (closed ? 0.45 : 0.4)) / sw * 100) + '%');
+  light.style.setProperty('--ly', ((top + bh * 0.4 + 64) / innerHeight * 100) + '%');
 }
 flip.on('changeState', e => { if (e.data !== 'read') hideHelp(); });
 upd();

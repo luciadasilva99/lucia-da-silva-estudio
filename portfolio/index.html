@@ -77,8 +77,8 @@
   .open .lampwrap.full { opacity:0; }
   .open .lampwrap.cut { opacity:1; }
   .candle img { width:100%; display:block; position:relative; filter:drop-shadow(10px 14px 10px rgba(30,18,8,.42)) drop-shadow(2px 3px 2px rgba(30,18,8,.3)); }
-  .candle::before { content:''; position:absolute; inset:-55%; border-radius:50%;
-    background:radial-gradient(circle, rgba(255,196,110,.42) 0, rgba(255,180,90,.16) 32%, rgba(255,170,80,0) 62%); mix-blend-mode:screen; animation:glow 3.2s ease-in-out infinite; }
+  .candle::before { content:''; position:absolute; inset:-120%; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,200,115,.55) 0, rgba(255,186,96,.30) 18%, rgba(255,176,86,.12) 38%, rgba(255,170,80,0) 60%); mix-blend-mode:screen; animation:glow 3.2s ease-in-out infinite; }
   @keyframes glow { 0%,100% { opacity:.85; } 40% { opacity:1; } 70% { opacity:.75; } }
   .no-anim .lamp, .no-anim .candle { transition:none !important; }
   /* luz cálida de lámpara que cae sobre las hojas desde arriba a la izquierda, y se apaga hacia abajo a la derecha */
@@ -89,10 +89,10 @@
   .stage { transition:--lx .8s cubic-bezier(.4,0,.2,1), --ly .8s, --lr .8s; }
   .light, .glow { position:fixed; inset:0; pointer-events:none; z-index:3; }
   .light { background:radial-gradient(circle var(--lr) at var(--lx) var(--ly),
-      rgb(255,246,230) 0, rgb(255,241,220) 30%, rgb(240,220,192) 55%, rgb(220,194,160) 78%, rgb(196,166,130) 100%);
+      rgb(255,250,240) 0, rgb(255,246,232) 30%, rgb(248,234,212) 55%, rgb(238,220,194) 78%, rgb(228,208,180) 100%);
     mix-blend-mode:multiply; }
   .glow { background:radial-gradient(circle var(--lr) at var(--lx) var(--ly),
-      rgba(255,206,140,.30) 0, rgba(255,198,126,.22) 35%, rgba(255,190,114,.10) 65%, rgba(255,184,104,.03) 85%, rgba(255,180,100,0) 100%);
+      rgba(255,214,150,.48) 0, rgba(255,206,138,.36) 35%, rgba(255,196,122,.16) 65%, rgba(255,188,110,.05) 85%, rgba(255,180,100,0) 100%);
     mix-blend-mode:screen; }
   .no-anim #bookwrap { transition:none !important; }
   @media (prefers-reduced-motion:reduce) { #bookwrap { transition:none; } }

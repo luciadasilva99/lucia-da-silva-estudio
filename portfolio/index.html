@@ -88,13 +88,16 @@
   .patch { position:absolute; }
 
   /* índice */
-  .indice { padding:17cqw 10cqw 0; }
+  /* todo el contenido de las páginas armadas va centrado arriba/abajo y a los costados */
+  .indice, .ptext { display:flex; flex-direction:column; justify-content:center; align-items:stretch; }
+  .indice { padding:12cqw 10cqw; }
   .indice h2 { font-weight:300; font-size:3.4cqw; margin-bottom:5.5cqw; }
   .indice a { display:flex; justify-content:space-between; font-weight:300; font-size:2.05cqw; color:#555; text-decoration:none; margin-bottom:2.35cqw; transition:color .2s; }
   .indice a:hover { color:var(--clay); }
 
   /* proyecto: página de texto */
-  .ptext { padding:20cqw 15cqw 0; }
+  .ptext { padding:12cqw 15cqw; }
+  .ptext .btn-antes { align-self:flex-start; }
   .ptext h2 { font-weight:300; font-size:6.4cqw; letter-spacing:.02em; line-height:1; text-transform:uppercase; }
   .ptext .sub { font-size:1.6cqw; margin-top:.8cqw; }
   .ptext .loc { font-size:2.3cqw; margin-top:5cqw; }
@@ -113,7 +116,7 @@
   .btn-antes:hover { background:var(--clay); color:#fff; }
 
   /* proyecto: página de imágenes */
-  .pimg { display:flex; flex-direction:column; justify-content:center; gap:4cqw; padding:9cqw 11cqw 17cqw; }
+  .pimg { display:flex; flex-direction:column; justify-content:center; gap:4cqw; padding:13cqw 11cqw; }
   .pimg img { width:100%; display:block; }
   .pimg.tall { padding:0; }
   .pimg.tall img, .pimg.tall video { width:100%; height:100%; object-fit:cover; display:block; }
@@ -186,7 +189,7 @@ const CONTACT = `
 const H = {
   hotel: { t:'Hotel Land Express', sub:'Interiorismo Integral Hospitality', loc:'Neuquén | 2026',
     p:'Renovamos 14 habitaciones de hotel a partir de intervenciones puntuales que, sumadas, generaron un antes y un después: cielorraso de junta tomada con molduras, empapelado símil lino en tonos claros y luz cálida en lugar de fría. Los apliques se reemplazaron por spots en el cielorraso, fuera del alcance de la mano, pensando en la durabilidad de un espacio con mucho tránsito.',
-    fig:{src:P+'hotel-land-express/detalle.jpg', cap:'Detalle de habitación remodelada'}, antes:true,
+    fig:null, antes:true,
     imgs:[{src:P+'hotel-land-express/despues.jpg'}], tall:true, cap:'Habitación remodelada' },
   mud: { t:'MUD', sub:'Propuesta de Interiorismo Comercial', loc:'Madrid | 2024',
     p:'Un bar abierto de la mañana a la noche en la planta baja de Mudrá, restaurante gourmet a puertas cerradas. Buscamos un espacio ágil y con carácter, con grandes ventanales a la calle y pensado para DJs en vivo. El metal marca el pulso urbano y dialoga con elementos orgánicos que retoman la esencia plant-based de Mudrá. En colaboración con Lic. Ana Giorgini.',

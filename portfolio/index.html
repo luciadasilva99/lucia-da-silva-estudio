@@ -116,7 +116,7 @@
   .pimg { display:flex; flex-direction:column; justify-content:center; gap:4cqw; padding:9cqw 11cqw 17cqw; }
   .pimg img { width:100%; display:block; }
   .pimg.tall { padding:0; }
-  .pimg.tall img { height:100%; object-fit:cover; }
+  .pimg.tall img, .pimg.tall video { width:100%; height:100%; object-fit:cover; display:block; }
   .pimg .cap { font-size:1.6cqw; color:#777; font-weight:300; margin-top:-2.6cqw; }
 
   /* datos de contacto actualizados sobre el PDF */
@@ -244,8 +244,8 @@ const SECCIONES = [
   proj('febrero', '3 de Febrero - Mobiliario + Renderizado'),
   pdf('Dentsply Sirona - Asesoría Interiorismo Comercial', 22, 25),
   (() => { const s = proj('total', 'TotalEnergies - Dirección de Obra de Stand');
-    s.pages.push(imgPage([{src:'img/total/barra.jpg'}], true, 'Barra y zona de reuniones'),
-                 imgPage([{src:'img/total/frente.jpg'}], true, 'Frente institucional'));
+    const vid = n => ({ photo:true, html:`<div class="pg pimg tall"><video src="img/total/video-${n}.mp4" poster="img/total/video-${n}.jpg" muted loop playsinline autoplay preload="metadata"></video></div>` });
+    s.pages.push(vid(1), vid(2));
     return s; })(),
   proj('sa',      'SA - Modelado 3D + Renderizado'),
   { label:'SP - Modelado 3D + Renderizado', pages:[

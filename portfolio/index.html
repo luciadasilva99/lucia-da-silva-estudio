@@ -64,8 +64,15 @@
   /* escena de mesa (nunca achica el libro) */
   .desk { position:absolute; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
   .vignette { position:fixed; inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(45,28,12,.28) 100%); }
-  /* lámpara y vela dibujadas: ocultas hasta tener fotos reales */
-  .lamp, .candle { display:none !important; }
+  /* lámpara y vela (fotos sin fondo), con sombra sobre el yute; solo en pantallas anchas */
+  .lamp, .candle { position:absolute; display:none; transition:left .8s cubic-bezier(.4,0,.2,1), top .8s; }
+  .wide .lamp, .wide .candle { display:block; }
+  .lamp { filter:drop-shadow(22px 30px 16px rgba(30,18,8,.42)) drop-shadow(4px 6px 4px rgba(30,18,8,.3)); }
+  .candle img { width:100%; display:block; position:relative; filter:drop-shadow(10px 14px 10px rgba(30,18,8,.42)) drop-shadow(2px 3px 2px rgba(30,18,8,.3)); }
+  .candle::before { content:''; position:absolute; inset:-55%; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,196,110,.42) 0, rgba(255,180,90,.16) 32%, rgba(255,170,80,0) 62%); mix-blend-mode:screen; animation:glow 3.2s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { opacity:.85; } 40% { opacity:1; } 70% { opacity:.75; } }
+  .no-anim .lamp, .no-anim .candle { transition:none !important; }
   /* luz cálida de lámpara que cae sobre las hojas desde arriba a la izquierda, y se apaga hacia abajo a la derecha */
   .light { position:fixed; inset:0; pointer-events:none; z-index:3;
     background:
@@ -182,52 +189,8 @@
   <!-- escena de mesa: viñeta, lámpara (vista desde arriba) y vela; no cambia el tamaño del libro -->
   <div class="desk" aria-hidden="true">
     <div class="vignette"></div>
-    <svg class="lamp" viewBox="0 0 420 300" overflow="visible">
-      <defs>
-        <radialGradient id="lampBase" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9a7a50"/><stop offset=".55" stop-color="#4a3420"/><stop offset="1" stop-color="#22170d"/></radialGradient>
-        <radialGradient id="lampShade" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#d8b47a"/><stop offset=".35" stop-color="#9a7044"/><stop offset=".8" stop-color="#4a3019"/><stop offset="1" stop-color="#25180c"/></radialGradient>
-        <linearGradient id="lampArm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a36b"/><stop offset=".5" stop-color="#7a5a36"/><stop offset="1" stop-color="#3a2817"/></linearGradient>
-        <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd696" stop-opacity=".55"/><stop offset=".5" stop-color="#ffc276" stop-opacity=".2"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>
-        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
-      </defs>
-      <!-- luz cálida que cae sobre la mesa, hacia el libro -->
-      <ellipse cx="420" cy="150" rx="190" ry="150" fill="url(#pool)"/>
-      <!-- sombra proyectada -->
-      <g opacity=".38" filter="url(#soft)" transform="translate(-14 24)">
-        <circle cx="60" cy="235" r="50" fill="#1d130a"/><path d="M60 235 L190 165 L305 118" stroke="#1d130a" stroke-width="12" fill="none"/><ellipse cx="335" cy="105" rx="80" ry="74" fill="#1d130a"/>
-      </g>
-      <!-- base -->
-      <circle cx="60" cy="235" r="50" fill="url(#lampBase)"/>
-      <circle cx="60" cy="235" r="47" fill="none" stroke="#e0c08a" stroke-opacity=".35" stroke-width="1.5"/>
-      <circle cx="60" cy="235" r="12" fill="#2a1d12"/><circle cx="57" cy="231" r="4" fill="#c9a36b" opacity=".6"/>
-      <!-- brazo articulado (doble varilla) -->
-      <g stroke-linecap="round">
-        <path d="M64 228 L192 160" stroke="#2c1e11" stroke-width="9"/><path d="M64 228 L192 160" stroke="url(#lampArm)" stroke-width="5"/>
-        <path d="M58 240 L188 168" stroke="#3a2817" stroke-width="3" opacity=".7"/>
-        <path d="M192 162 L300 118" stroke="#2c1e11" stroke-width="8"/><path d="M192 162 L300 118" stroke="url(#lampArm)" stroke-width="4.5"/>
-      </g>
-      <circle cx="191" cy="163" r="10" fill="#4a3420"/><circle cx="191" cy="163" r="6" fill="#b08a58"/>
-      <!-- pantalla vista desde arriba, inclinada hacia el libro -->
-      <ellipse cx="335" cy="105" rx="80" ry="74" fill="url(#lampShade)"/>
-      <ellipse cx="335" cy="105" rx="78" ry="72" fill="none" stroke="#ecd3a3" stroke-opacity=".4" stroke-width="2"/>
-      <path d="M392 60 A80 74 0 0 1 400 150" stroke="#ffe2ae" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <circle cx="318" cy="98" r="16" fill="#3a2817"/><circle cx="314" cy="94" r="6" fill="#c9a36b" opacity=".55"/>
-    </svg>
-    <svg class="candle" viewBox="0 0 220 220">
-      <defs>
-        <radialGradient id="glow" r="50%"><stop offset="0" stop-color="#ffd48a" stop-opacity=".75"/><stop offset=".35" stop-color="#ffb35c" stop-opacity=".28"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
-        <radialGradient id="wax" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#efe3cc"/><stop offset="1" stop-color="#cbb894"/></radialGradient>
-        <radialGradient id="pot" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b98a66"/><stop offset="1" stop-color="#5a3a26"/></radialGradient>
-        <radialGradient id="flame" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe2a0"/><stop offset="1" stop-color="#ff9d3a" stop-opacity="0"/></radialGradient>
-        <filter id="soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
-      </defs>
-      <circle cx="122" cy="124" r="52" fill="#1d130a" opacity=".3" filter="url(#soft2)"/>
-      <circle class="halo" cx="110" cy="110" r="108" fill="url(#glow)"/>
-      <circle cx="110" cy="110" r="52" fill="url(#pot)"/>
-      <circle cx="110" cy="110" r="43" fill="url(#wax)"/>
-      <circle cx="110" cy="110" r="3" fill="#3a2a1a"/>
-      <ellipse class="fl" cx="110" cy="104" rx="7" ry="12" fill="url(#flame)"/>
-    </svg>
+<img class="lamp" src="img/mesa/lampara.webp" alt="" draggable="false">
+    <div class="candle"><img src="img/mesa/vela.webp" alt="" draggable="false"></div>
   </div>
   <div id="bookwrap"><div id="book"></div></div>
   <div class="light" aria-hidden="true"></div>
@@ -493,12 +456,14 @@ function placeDesk(closed) {
   const vis = closed ? f.pw : f.pw * 2;              // ancho visible del libro (cerrado = una hoja)
   const L = (sw - vis) / 2, R = L + vis;
   const lamp = document.querySelector('.lamp'), candle = document.querySelector('.candle');
-  const lw = 420, lh = lw * 300 / 420, shadeR = 80 / 420 * lw;
-  const sx = L - shadeR * 1.15, sy = top + bh * 0.24;   // centro de la pantalla de la lámpara
+  // lámpara: foto de 900x331; la pantalla está a la derecha (≈84% del ancho, mitad de alto)
+  const lw = Math.round(bh * 0.98), lh = lw * 331 / 900, shadeR = lw * 0.105;
+  const sx = L - shadeR - 26, sy = top + bh * 0.24;        // centro de la pantalla, junto al borde del libro
   lamp.style.width = lw + 'px';
-  lamp.style.left = (sx - 335 / 420 * lw) + 'px';
-  lamp.style.top = (sy - 105 / 300 * lh) + 'px';
-  const cw = 220, cx = R + 52 / 220 * cw + 22, cy = top + bh * 0.76;
+  lamp.style.left = (sx - lw * 0.84) + 'px';
+  lamp.style.top = (sy - lh * 0.5) + 'px';
+  // vela: ~9 cm de diámetro en escala con la hoja (21 cm)
+  const cw = Math.round(f.pw * 0.42), cx = R + cw * 0.5 + 18, cy = top + bh * 0.78;
   candle.style.width = cw + 'px';
   candle.style.left = (cx - cw / 2) + 'px';
   candle.style.top = (cy - cw / 2) + 'px';

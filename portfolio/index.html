@@ -78,7 +78,10 @@
   /* celular: lámpara arriba a la izquierda (siempre visible, fuera del libro) y vela abajo a la derecha */
   .phone .lampwrap.full { display:block; opacity:1 !important; }
   .phone .lamp, .phone .candle { display:block; }
-  .phone .lamp { transform:rotate(38deg); }
+  .phone .lamp { transform:rotate(38deg); filter:drop-shadow(6px 8px 7px rgba(30,18,8,.3)) drop-shadow(2px 3px 3px rgba(30,18,8,.22)); }
+  /* celular: luz más suave para que se pueda leer */
+  .phone .glow { opacity:.35; }
+  .phone .light { opacity:.7; }
   .lampwrap.cut { opacity:0; -webkit-mask-image:linear-gradient(90deg,#000 var(--cutx,0px),transparent calc(var(--cutx,0px) + 18px)); mask-image:linear-gradient(90deg,#000 var(--cutx,0px),transparent calc(var(--cutx,0px) + 18px)); }
   .open .lampwrap.full { opacity:0; }
   .open .lampwrap.cut { opacity:1; }

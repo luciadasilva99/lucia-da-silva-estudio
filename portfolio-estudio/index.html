@@ -328,7 +328,7 @@ const H = {
 const textPage = x => {
   const fig = x.fig ? `<figure class="${x.fig.swatch?'swatch':''}${x.fig.vertical?'vertical':''}"><img src="${x.fig.src}" alt="${x.fig.cap}" draggable="false"${x.fig.pos ? ` style="object-position:${x.fig.pos}"` : ""}>${x.fig.cap ? `<figcaption>${x.fig.cap}</figcaption>` : ""}</figure>` : '';
   const btn = x.antes ? `<button class="btn-antes" data-antes>Ver el antes <span>→</span></button>` : '';
-  return { html:`<div class="pg ptext"><h2>${x.t}</h2><div class="sub">${x.sub}</div><div class="loc">${x.loc}</div><p>${x.p}</p>${btn}${fig}</div>` };
+  return { html:`<div class="pg ptext"><h2>${x.t}</h2><div class="sub">${x.sub}</div>${x.loc ? `<div class="loc">${x.loc}</div>` : ''}<p>${x.p}</p>${btn}${fig}</div>` };
 };
 const imgPage = (imgs, tall, cap) => ({
   photo: !!tall, cap,
@@ -375,7 +375,7 @@ const SECCIONES = [
 /* ---------- Armado ---------- */
 const pages = [
   { pdf:1, bare:true }, { pdf:2 }, { index:true }, { pdf:4 },
-  STUDIO ? textPage({ t:'El estudio', sub:'Diseño de Interiores', loc:'Patagonia',
+  STUDIO ? textPage({ t:'El estudio', sub:'Diseño de Interiores', loc:'',
       p:'Diseñamos espacios que se atreven a tener personalidad propia. Nuestro recorrido comenzó en Buenos Aires y continuó en Barcelona, donde sumamos experiencia y una mirada que todavía hoy nos acompaña.</p><p>Hoy, con sede en Neuquén Capital, incorporamos a nuestros proyectos una mirada viajera, alimentada por distintas culturas, ciudades y formas de habitar.</p><p>Referencias mediterráneas, identidad porteña y esencia patagónica se encuentran en nuestra manera de diseñar: interiores con carácter, donde cada proyecto encuentra su propia personalidad.', fig:null })
          : { pdf:5, cv:true }
 ];

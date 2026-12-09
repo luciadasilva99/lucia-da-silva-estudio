@@ -205,7 +205,7 @@ const H = {
   // TotalEnergies: se muestra cuando haya fotos (completar "imgs" y "fig")
   total: { t:'TotalEnergies', sub:'Dirección de Obra — Montaje de Stand', loc:'AOG Patagonia, Neuquén | 2026',
     p:'Dirección de obra del montaje de un stand de 90 m² para TotalEnergies en la AOG Patagonia 2026, junto a Artek. Coordinamos a los gremios en el predio, controlamos cada etapa contra planos y cronograma, y entregamos el stand listo para la apertura de la exposición.',
-    fig:{src:'img/total/ingreso.jpg', cap:'Ingreso', vertical:true}, imgs:[{src:'img/total/general.jpg'}], tall:true, cap:'Stand terminado' },
+    fig:{src:'img/total/ingreso.jpg', cap:'', vertical:true}, imgs:[{src:'img/total/general.jpg'}], tall:true, cap:'Stand terminado' },
   sa: { t:'SA', sub:'Modelado 3D y Renderizado', loc:'Buenos Aires | 2026',
     p:'Modelado y renderizado exterior para Melben Estudio. Una casa minimalista en diálogo con la naturaleza: un volumen grafito que se aligera con madera en las aberturas y se abre por completo a una galería que conecta living, comedor y cocina con el jardín.',
     fig:{src:P+'santa-ana/fachada-frontal.jpg', cap:'Fachada frontal'}, imgs:[{src:P+'santa-ana/fachada-posterior.jpg', cap:'Fachada posterior'}] },
@@ -221,7 +221,7 @@ const H = {
 };
 
 const textPage = x => {
-  const fig = x.fig ? `<figure class="${x.fig.swatch?'swatch':''}${x.fig.vertical?'vertical':''}"><img src="${x.fig.src}" alt="${x.fig.cap}" draggable="false"><figcaption>${x.fig.cap}</figcaption></figure>` : '';
+  const fig = x.fig ? `<figure class="${x.fig.swatch?'swatch':''}${x.fig.vertical?'vertical':''}"><img src="${x.fig.src}" alt="${x.fig.cap}" draggable="false">${x.fig.cap ? `<figcaption>${x.fig.cap}</figcaption>` : ""}</figure>` : '';
   const btn = x.antes ? `<button class="btn-antes" data-antes>Ver el antes <span>→</span></button>` : '';
   return { html:`<div class="pg ptext"><h2>${x.t}</h2><div class="sub">${x.sub}</div><div class="loc">${x.loc}</div><p>${x.p}</p>${btn}${fig}</div>` };
 };
@@ -252,9 +252,9 @@ const SECCIONES = [
     return s; })(),
   proj('sa',      'SA - Modelado 3D + Renderizado'),
   { label:'SP - Modelado 3D + Renderizado', pages:[
-      { pdf:26 },
-      imgPage([{src:'img/sp/galeria.jpg', cap:'Planta de living, comedor, cocina y galería'},{src:'img/sp/render-2.jpg', cap:'Comedor'}]),
-      imgPage([{src:'img/sp/render-1.jpg', cap:'Cocina'},{src:'img/sp/render-4.jpg', cap:'Isla de cocina hacia el living'}]),
+      textPage({ t:'SP', sub:'Modelado 3D y Renderizado', loc:'San Miguel del Monte | Buenos Aires', p:'Se realizó el Modelado 3D y Renderizado para Melben Estudio, para la construcción de la casa residencial SP. Una casa de campo en construcción, donde se buscó un diseño cálido, con espacios integrados y materiales naturales que conectan con el entorno.', fig:null }),
+      imgPage([{src:'img/sp/render-2.jpg', cap:'Comedor'},{src:'img/sp/render-1.jpg', cap:'Cocina'}]),
+      imgPage([{src:'img/sp/render-4.jpg', cap:'Isla de cocina hacia el living'}]),
       imgPage([{src:'img/sp/render-3.jpg', cap:'Living'}]) ] },
   pdf('Ecléctica Fusión - Asesoría Interiorismo Residencial', 6, 9, 1),
   pdf('Bar Orgánico - Asesoría Interiorismo Comercial', 10, 13),

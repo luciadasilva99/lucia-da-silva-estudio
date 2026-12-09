@@ -411,9 +411,9 @@ const RATIO = 612/792;
 function fit() {
   const st = document.querySelector('.stage');
   const h = st.clientHeight - 16, w = st.clientWidth - 8;
-  const single = w < 700;
-  const pw = Math.floor(Math.min(h * RATIO, single ? w : w / 2));
-  return { pw, single };
+  const narrow = w < 700;                       // celular: igual dos hojas, como libro, sin la escena de mesa
+  const pw = Math.floor(Math.min(h * RATIO, w / 2));
+  return { pw, single:false, narrow };
 }
 const f = fit();
 const flip = new St.PageFlip(book, {
@@ -429,7 +429,7 @@ const count = document.getElementById('count');
 const total = pages.length;
 const help = document.getElementById('help');
 const hideHelp = () => help.classList.add('is-hidden');
-if (f.single) {
+if (f.narrow) {
   document.getElementById('help-text').textContent = 'Deslizá la hoja hacia un costado para pasar de página';
   document.querySelector('.help small').textContent = 'o usá las flechas de abajo';
 }
@@ -461,7 +461,7 @@ stage.classList.add('no-anim'); center(); requestAnimationFrame(() => requestAni
 
 /* escena: lámpara a la izquierda apuntando a las hojas, vela a la derecha; siempre fuera del libro y acompañándolo */
 function placeDesk(closed) {
-  const wide = !f.single;
+  const wide = !f.narrow;
   stage.classList.toggle('wide', wide);
   if (!wide) return;
   const sw = stage.clientWidth, sh = stage.clientHeight;

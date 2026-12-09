@@ -37,7 +37,25 @@
   .top a { color:var(--ink); text-decoration:none; }
   .mono { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
   .stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 12px; position:relative; }
-  #book { margin:0 auto; }
+  #bookwrap { position:relative; z-index:2; transition:transform .8s cubic-bezier(.4,0,.2,1);
+    filter:drop-shadow(0 2px 2px rgba(40,25,12,.28)) drop-shadow(0 16px 22px rgba(40,25,12,.32)); }
+
+  /* escena de mesa (solo en pantallas anchas; nunca achica el libro) */
+  .desk { position:absolute; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .vignette { position:fixed; inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(45,28,12,.28) 100%); }
+  .lamp, .candle { position:absolute; display:none; transition:left .8s cubic-bezier(.4,0,.2,1), top .8s; }
+  .wide .lamp, .wide .candle { display:block; }
+  .candle .fl { transform-origin:110px 112px; animation:flicker 2.6s ease-in-out infinite; }
+  .candle .halo { transform-origin:center; animation:breathe 3.4s ease-in-out infinite; }
+  @keyframes flicker { 0%,100% { transform:scale(1,1) rotate(0); } 25% { transform:scale(.92,1.08) rotate(-4deg); } 55% { transform:scale(1.06,.94) rotate(3deg); } 80% { transform:scale(.96,1.05) rotate(-2deg); } }
+  @keyframes breathe { 0%,100% { opacity:.9; } 50% { opacity:1; transform:scale(1.04); } }
+  /* luz cálida de la lámpara sobre las hojas: suave para no molestar la lectura */
+  .light { position:absolute; inset:0; pointer-events:none; z-index:3; display:none;
+    background:radial-gradient(circle at var(--lx,30%) var(--ly,25%), rgba(255,200,130,.2) 0, rgba(255,190,120,.08) 32%, rgba(0,0,0,0) 60%);
+    mix-blend-mode:multiply; }
+  .wide .light { display:block; }
+  .no-anim #bookwrap, .no-anim .lamp, .no-anim .candle { transition:none !important; }
+  @media (prefers-reduced-motion:reduce) { .candle .fl, .candle .halo { animation:none; } #bookwrap { transition:none; } }
   .bar { height:64px; flex:none; display:flex; align-items:center; justify-content:center; gap:22px; }
   .bar button {
     width:40px; height:40px; border-radius:50%; border:1px solid rgba(33,28,22,.28);
@@ -138,7 +156,58 @@
 </header>
 
 <div class="stage">
-  <div id="book"></div>
+  <!-- escena de mesa: viñeta, lámpara (vista desde arriba) y vela; no cambia el tamaño del libro -->
+  <div class="desk" aria-hidden="true">
+    <div class="vignette"></div>
+    <svg class="lamp" viewBox="0 0 420 300" overflow="visible">
+      <defs>
+        <radialGradient id="lampBase" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9a7a50"/><stop offset=".55" stop-color="#4a3420"/><stop offset="1" stop-color="#22170d"/></radialGradient>
+        <radialGradient id="lampShade" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#d8b47a"/><stop offset=".35" stop-color="#9a7044"/><stop offset=".8" stop-color="#4a3019"/><stop offset="1" stop-color="#25180c"/></radialGradient>
+        <linearGradient id="lampArm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a36b"/><stop offset=".5" stop-color="#7a5a36"/><stop offset="1" stop-color="#3a2817"/></linearGradient>
+        <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd696" stop-opacity=".55"/><stop offset=".5" stop-color="#ffc276" stop-opacity=".2"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+      </defs>
+      <!-- luz cálida que cae sobre la mesa, hacia el libro -->
+      <ellipse cx="420" cy="150" rx="190" ry="150" fill="url(#pool)"/>
+      <!-- sombra proyectada -->
+      <g opacity=".38" filter="url(#soft)" transform="translate(-14 24)">
+        <circle cx="60" cy="235" r="50" fill="#1d130a"/><path d="M60 235 L190 165 L305 118" stroke="#1d130a" stroke-width="12" fill="none"/><ellipse cx="335" cy="105" rx="80" ry="74" fill="#1d130a"/>
+      </g>
+      <!-- base -->
+      <circle cx="60" cy="235" r="50" fill="url(#lampBase)"/>
+      <circle cx="60" cy="235" r="47" fill="none" stroke="#e0c08a" stroke-opacity=".35" stroke-width="1.5"/>
+      <circle cx="60" cy="235" r="12" fill="#2a1d12"/><circle cx="57" cy="231" r="4" fill="#c9a36b" opacity=".6"/>
+      <!-- brazo articulado (doble varilla) -->
+      <g stroke-linecap="round">
+        <path d="M64 228 L192 160" stroke="#2c1e11" stroke-width="9"/><path d="M64 228 L192 160" stroke="url(#lampArm)" stroke-width="5"/>
+        <path d="M58 240 L188 168" stroke="#3a2817" stroke-width="3" opacity=".7"/>
+        <path d="M192 162 L300 118" stroke="#2c1e11" stroke-width="8"/><path d="M192 162 L300 118" stroke="url(#lampArm)" stroke-width="4.5"/>
+      </g>
+      <circle cx="191" cy="163" r="10" fill="#4a3420"/><circle cx="191" cy="163" r="6" fill="#b08a58"/>
+      <!-- pantalla vista desde arriba, inclinada hacia el libro -->
+      <ellipse cx="335" cy="105" rx="80" ry="74" fill="url(#lampShade)"/>
+      <ellipse cx="335" cy="105" rx="78" ry="72" fill="none" stroke="#ecd3a3" stroke-opacity=".4" stroke-width="2"/>
+      <path d="M392 60 A80 74 0 0 1 400 150" stroke="#ffe2ae" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="318" cy="98" r="16" fill="#3a2817"/><circle cx="314" cy="94" r="6" fill="#c9a36b" opacity=".55"/>
+    </svg>
+    <svg class="candle" viewBox="0 0 220 220">
+      <defs>
+        <radialGradient id="glow" r="50%"><stop offset="0" stop-color="#ffd48a" stop-opacity=".75"/><stop offset=".35" stop-color="#ffb35c" stop-opacity=".28"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="wax" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#efe3cc"/><stop offset="1" stop-color="#cbb894"/></radialGradient>
+        <radialGradient id="pot" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b98a66"/><stop offset="1" stop-color="#5a3a26"/></radialGradient>
+        <radialGradient id="flame" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe2a0"/><stop offset="1" stop-color="#ff9d3a" stop-opacity="0"/></radialGradient>
+        <filter id="soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <circle cx="122" cy="124" r="52" fill="#1d130a" opacity=".3" filter="url(#soft2)"/>
+      <circle class="halo" cx="110" cy="110" r="108" fill="url(#glow)"/>
+      <circle cx="110" cy="110" r="52" fill="url(#pot)"/>
+      <circle cx="110" cy="110" r="43" fill="url(#wax)"/>
+      <circle cx="110" cy="110" r="3" fill="#3a2a1a"/>
+      <ellipse class="fl" cx="110" cy="104" rx="7" ry="12" fill="url(#flame)"/>
+    </svg>
+  </div>
+  <div id="bookwrap"><div id="book"></div></div>
+  <div class="light" aria-hidden="true"></div>
   <div class="help" id="help">
     <svg viewBox="0 0 64 44" aria-hidden="true">
       <g class="hand" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -369,7 +438,50 @@ if (flip.getCurrentPageIndex() > 0) hideHelp();   // si entra con link directo a
 setTimeout(hideHelp, 9000);
 
 function upd() { count.textContent = (flip.getCurrentPageIndex() + 1) + ' / ' + total; }
-flip.on('flip', () => { upd(); hideHelp(); });
+flip.on('flip', () => { upd(); hideHelp(); center(); });
+
+/* libro siempre centrado: cerrado (tapa o contratapa) se corre media hoja; abierto vuelve al medio */
+const stage = document.querySelector('.stage');
+function center(target) {
+  if (f.single) return;
+  const i = target ?? flip.getCurrentPageIndex();
+  const shift = i === 0 ? -f.pw / 2 : (i === total - 1 && total % 2 === 0) ? f.pw / 2 : 0;
+  document.getElementById("bookwrap").style.transform = `translateX(${shift}px)`; placeDesk(shift !== 0);
+}
+// al empezar a abrir o cerrar, se mueve junto con la hoja
+flip.on('changeState', e => {
+  if (e.data !== 'flipping' && e.data !== 'user_fold') return;
+  const i = flip.getCurrentPageIndex();
+  if (i === 0) center(1);
+  else if (i <= 2) center(0);
+  else if (i >= total - 3) center(total - 1);
+});
+// primera ubicación sin animación (que no se vea deslizar al cargar)
+stage.classList.add('no-anim'); center(); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('no-anim')));
+
+/* escena: lámpara a la izquierda apuntando a las hojas, vela a la derecha; siempre fuera del libro y acompañándolo */
+function placeDesk(closed) {
+  const wide = !f.single;
+  stage.classList.toggle('wide', wide);
+  if (!wide) return;
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const bh = Math.floor(f.pw / RATIO), top = (sh - bh) / 2;
+  const vis = closed ? f.pw : f.pw * 2;              // ancho visible del libro (cerrado = una hoja)
+  const L = (sw - vis) / 2, R = L + vis;
+  const lamp = document.querySelector('.lamp'), candle = document.querySelector('.candle');
+  const lw = 420, lh = lw * 300 / 420, shadeR = 80 / 420 * lw;
+  const sx = L - shadeR * 1.15, sy = top + bh * 0.24;   // centro de la pantalla de la lámpara
+  lamp.style.width = lw + 'px';
+  lamp.style.left = (sx - 335 / 420 * lw) + 'px';
+  lamp.style.top = (sy - 105 / 300 * lh) + 'px';
+  const cw = 220, cx = R + 52 / 220 * cw + 22, cy = top + bh * 0.76;
+  candle.style.width = cw + 'px';
+  candle.style.left = (cx - cw / 2) + 'px';
+  candle.style.top = (cy - cw / 2) + 'px';
+  const light = document.querySelector('.light');
+  light.style.setProperty('--lx', ((L + vis * 0.2) / sw * 100) + '%');
+  light.style.setProperty('--ly', ((top + bh * 0.25) / sh * 100) + '%');
+}
 flip.on('changeState', e => { if (e.data !== 'read') hideHelp(); });
 upd();
 document.getElementById('prev').onclick = () => flip.flipPrev();

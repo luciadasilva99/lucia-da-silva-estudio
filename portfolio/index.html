@@ -73,6 +73,10 @@
   /* al abrir el libro solo se vuelve transparente la parte de la lámpara que queda sobre las hojas */
   .lampwrap { position:absolute; inset:0; z-index:4; pointer-events:none; transition:opacity .7s ease; display:none; }
   .wide .lampwrap { display:block; }
+  /* celular: lámpara arriba a la izquierda (siempre visible, fuera del libro) y vela abajo a la derecha */
+  .phone .lampwrap.full { display:block; opacity:1 !important; }
+  .phone .lamp, .phone .candle { display:block; }
+  .phone .lamp { transform:rotate(38deg); }
   .lampwrap.cut { opacity:0; -webkit-mask-image:linear-gradient(90deg,#000 var(--cutx,0px),transparent calc(var(--cutx,0px) + 18px)); mask-image:linear-gradient(90deg,#000 var(--cutx,0px),transparent calc(var(--cutx,0px) + 18px)); }
   .open .lampwrap.full { opacity:0; }
   .open .lampwrap.cut { opacity:1; }
@@ -529,11 +533,28 @@ stage.classList.add('no-anim'); center(); requestAnimationFrame(() => requestAni
 function placeDesk(closed) {
   const wide = !f.narrow;
   stage.classList.toggle('wide', wide);
-  if (!wide) {                                           // celular: luz suave centrada en el libro
+  if (!wide) {
+    // celular: el libro ocupa el ancho; la lámpara entra desde arriba a la izquierda apuntando al libro
+    // y la vela queda abajo a la derecha, en el yute libre de arriba y de abajo
+    stage.classList.add('phone');
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    const bh = Math.floor(f.pw / RATIO), top = (sh - bh) / 2, L = (sw - f.pw * 2) / 2;
+    const lw = Math.round(sw * 1.05), lh = lw * 331 / 900, shadeR = lw * 0.105;
+    const sx = L + f.pw * 0.5, sy = top - shadeR - 14;
+    document.querySelectorAll('.lamp').forEach(lamp => {
+      lamp.style.width = lw + 'px';
+      lamp.style.left = (sx - lw * 0.84) + 'px';
+      lamp.style.top = (sy - lh * 0.5) + 'px';
+    });
+    const candle = document.querySelector('.candle');
+    const cw = Math.round(Math.min(130, (sh - top - bh) * 0.6));
+    candle.style.width = cw + 'px';
+    candle.style.left = (sw - cw - 22) + 'px';
+    candle.style.top = (top + bh + Math.max(18, ((sh - top - bh) - cw) / 2)) + 'px';
     const so = stage.getBoundingClientRect();
-    stage.style.setProperty('--lx', (so.left + so.width / 2) + 'px');
-    stage.style.setProperty('--ly', (so.top + so.height / 2) + 'px');
-    stage.style.setProperty('--lr', Math.round(so.width * 0.75) + 'px');
+    stage.style.setProperty('--lx', (so.left + L + f.pw * 0.75) + 'px');
+    stage.style.setProperty('--ly', (so.top + top + bh * 0.4) + 'px');
+    stage.style.setProperty('--lr', Math.round(sw * 0.85) + 'px');
     return;
   }
   const sw = stage.clientWidth, sh = stage.clientHeight;

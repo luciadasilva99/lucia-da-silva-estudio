@@ -24,7 +24,7 @@
   (function(){ var q = new URLSearchParams(location.search), v = q.get("c") || q.get("de"); if (v) clarity("set", "visitante", v.toLowerCase()); })();
 </script>
 <style>
-  :root { --ink:#211C16; --soft:#6f675e; --clay:#6B4530; --bg:#F3EEE4; }
+  :root { --ink:#211C16; --soft:#6f675e; --clay:#6B4530; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { height:100%; }
   body {
@@ -32,41 +32,66 @@
     color:var(--ink); font-family:'Jost', sans-serif; overflow:hidden;
     display:flex; flex-direction:column;
   }
-  .top {
-    height:64px; flex:none; display:flex; align-items:center; justify-content:space-between;
-    padding:0 clamp(16px,3vw,40px);
-  }
+  .top { height:64px; flex:none; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(16px,3vw,40px); }
   .top img { height:22px; display:block; }
   .top a { color:var(--ink); text-decoration:none; }
   .mono { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
-  .stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 12px; }
+  .stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 12px; position:relative; }
   #book { margin:0 auto; }
-  .bar {
-    height:64px; flex:none; display:flex; align-items:center; justify-content:center; gap:22px;
-  }
+  .bar { height:64px; flex:none; display:flex; align-items:center; justify-content:center; gap:22px; }
   .bar button {
     width:40px; height:40px; border-radius:50%; border:1px solid rgba(33,28,22,.28);
-    background:rgba(251,248,241,.7); color:var(--ink); cursor:pointer; font-size:16px;
-    transition:background .25s;
+    background:rgba(251,248,241,.7); color:var(--ink); cursor:pointer; font-size:16px; transition:background .25s;
   }
   .bar button:hover { background:#fff; }
+  .bar button.pulse { animation:pulse 1.6s ease-in-out 4; }
+  @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(107,69,48,.45); } 50% { box-shadow:0 0 0 10px rgba(107,69,48,0); } }
   #count { min-width:80px; text-align:center; }
-  @media (max-width:700px) { .hint { top:70px !important; width:90%; text-align:center; } }
-  .hint { position:fixed; left:50%; top:26px; transform:translateX(-50%); color:var(--soft); transition:opacity .6s; pointer-events:none; }
+
+  /* cartel de ayuda */
+  .help {
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:50;
+    background:rgba(33,28,22,.62); color:#fff; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+    padding:22px 28px 20px; border-radius:14px; text-align:center; max-width:min(340px,86vw);
+    transition:opacity .6s; cursor:pointer;
+  }
+  .help.is-hidden { opacity:0; pointer-events:none; }
+  .help svg { width:64px; height:44px; display:block; margin:0 auto 12px; overflow:visible; }
+  .help .hand { animation:swipe 1.8s ease-in-out infinite; }
+  @keyframes swipe { 0% { transform:translateX(18px); opacity:0; } 20% { opacity:1; } 80% { opacity:1; } 100% { transform:translateX(-18px); opacity:0; } }
+  .help p { font-size:15px; font-weight:300; line-height:1.4; }
+  .help small { display:block; margin-top:10px; opacity:.7; }
+
+  /* visor del "antes" */
+  .lightbox { position:fixed; inset:0; z-index:100; background:rgba(20,17,13,.88); display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:20px; }
+  .lightbox.is-open { display:flex; }
+  .lightbox img { max-width:min(1100px,94vw); max-height:72vh; display:block; box-shadow:0 10px 40px rgba(0,0,0,.4); }
+  .lightbox .tabs { display:flex; gap:8px; }
+  .lightbox .tabs button, .lightbox .close {
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    background:transparent; color:#fff; border:1px solid rgba(255,255,255,.5); border-radius:20px; padding:8px 16px; cursor:pointer;
+  }
+  .lightbox .tabs button.is-on { background:#fff; color:var(--ink); }
+  .lightbox .close { position:absolute; top:18px; right:18px; }
 
   /* ---- páginas ---- */
   .page { background:#fff; overflow:hidden; container-type:inline-size; }
-  .page > img.full { width:100%; height:100%; object-fit:cover; display:block; }
-  .pg { position:relative; width:100%; height:100%; container-type:inline-size; background:#fff; }
-  .pg .num { position:absolute; right:7.6cqw; bottom:4.6cqw; font-size:1.9cqw; font-weight:300; color:#444; }
-  .pg .foot { position:absolute; left:8cqw; bottom:4.6cqw; font-size:1.55cqw; font-weight:300; color:#555; }
-  .pg .foot b { font-weight:300; margin-right:1.4cqw; }
+  .page img.full { width:100%; height:100%; object-fit:cover; display:block; }
+  .pg { position:relative; width:100%; height:100%; background:#fff; }
+  a, button { -webkit-tap-highlight-color:transparent; }
+  a *, button * { pointer-events:none; }
+  /* número y pie (mismo lugar que en el PDF) */
+  .num { position:absolute; bottom:3.6%; font-size:2.45cqw; font-weight:300; color:#3d3d3d; letter-spacing:.06em; line-height:1; }
+  .num.l { left:7.6%; } .num.r { right:8.1%; }
+  .foot { position:absolute; left:13.6%; bottom:3.6%; font-size:2.45cqw; font-weight:300; color:#8d8d8d; line-height:1; white-space:nowrap; }
+  .on-photo .num, .on-photo .foot { color:#fff; }
+  .patch { position:absolute; }
 
   /* índice */
-  .indice { padding:18cqw 10cqw 0; }
-  .indice h2 { font-weight:300; font-size:3.4cqw; margin-bottom:6cqw; }
-  .indice li { list-style:none; display:flex; justify-content:space-between; font-weight:300; font-size:2.1cqw; color:#555; margin-bottom:2.9cqw; }
-  .indice li.new { color:var(--clay); }
+  .indice { padding:17cqw 10cqw 0; }
+  .indice h2 { font-weight:300; font-size:3.4cqw; margin-bottom:5.5cqw; }
+  .indice a { display:flex; justify-content:space-between; font-weight:300; font-size:2.05cqw; color:#555; text-decoration:none; margin-bottom:2.35cqw; transition:color .2s; }
+  .indice a:hover { color:var(--clay); }
 
   /* proyecto: página de texto */
   .ptext { padding:20cqw 15cqw 0; }
@@ -75,24 +100,29 @@
   .ptext .loc { font-size:2.3cqw; margin-top:5cqw; }
   .ptext p { font-size:2.2cqw; line-height:1.45; color:#8b8b8b; font-weight:300; margin-top:4.5cqw; }
   .ptext figure { margin-top:5cqw; }
-  .ptext figure img { width:100%; display:block; }
+  .ptext figure img { width:100%; max-height:38cqw; object-fit:cover; display:block; }
   .ptext figure.swatch img { width:26cqw; aspect-ratio:1; object-fit:cover; }
   .ptext figcaption { font-size:1.6cqw; color:#777; margin-top:1.2cqw; font-weight:300; }
+  .btn-antes {
+    margin-top:5cqw; display:inline-flex; align-items:center; gap:1.6cqw; cursor:pointer;
+    font-family:'IBM Plex Mono', monospace; font-size:1.55cqw; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--clay); background:transparent; border:1px solid var(--clay); border-radius:4cqw; padding:1.6cqw 3cqw;
+    transition:background .25s, color .25s;
+  }
+  .btn-antes:hover { background:var(--clay); color:#fff; }
 
   /* proyecto: página de imágenes */
-  .pimg { display:flex; flex-direction:column; justify-content:center; gap:4cqw; padding:8cqw 8cqw 12cqw; }
+  .pimg { display:flex; flex-direction:column; justify-content:center; gap:4cqw; padding:9cqw 11cqw 17cqw; }
   .pimg img { width:100%; display:block; }
   .pimg.tall { padding:0; }
   .pimg.tall img { height:100%; object-fit:cover; }
   .pimg .cap { font-size:1.6cqw; color:#777; font-weight:300; margin-top:-2.6cqw; }
 
-  /* parches sobre páginas del PDF (datos de contacto actualizados) */
-  .patched { position:relative; width:100%; height:100%; container-type:inline-size; }
-  .patched > img { width:100%; height:100%; display:block; }
-  .patch { position:absolute; background:#fff; }
-  .contact { position:absolute; font-weight:300; color:#444; font-size:1.95cqw; line-height:1; }
-  .contact div { display:flex; align-items:center; gap:2.2cqw; height:5.8cqw; }
-  .contact svg { width:2cqw; height:2cqw; flex:none; stroke:#555; fill:none; stroke-width:1.6; }
+  /* datos de contacto actualizados sobre el PDF */
+  .contact { position:absolute; font-weight:300; font-size:1.95cqw; line-height:1; }
+  .contact a { display:flex; align-items:center; gap:2.2cqw; height:5.8cqw; color:#444; text-decoration:none; transition:color .2s; }
+  .contact a:hover { color:var(--clay); text-decoration:underline; text-underline-offset:.4cqw; }
+  .contact svg { width:2cqw; height:2cqw; flex:none; stroke:currentColor; fill:none; stroke-width:1.6; }
   .tool { position:absolute; font-weight:400; color:#222; font-size:1.95cqw; white-space:nowrap; }
 </style>
 </head>
@@ -103,138 +133,211 @@
   <a class="mono" href="mailto:hola@luciadasilvaestudio.com.ar">Contacto</a>
 </header>
 
-<div class="stage"><div id="book"></div></div>
+<div class="stage">
+  <div id="book"></div>
+  <div class="help" id="help">
+    <svg viewBox="0 0 64 44" aria-hidden="true">
+      <g class="hand" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 40V16a3 3 0 0 1 6 0v12m0-4a3 3 0 0 1 6 0v4m0-2a3 3 0 0 1 6 0v6c0 6-4 10-10 10h-4c-4 0-6-2-8-5l-6-9a3 3 0 0 1 5-3l5 5"/>
+      </g>
+      <path d="M8 8h48" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="3 4"/>
+      <path d="M12 4 8 8l4 4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+    </svg>
+    <p id="help-text">Arrastrá la esquina de la hoja para pasar de página</p>
+    <small class="mono">o usá las flechas de abajo</small>
+  </div>
+</div>
 
 <div class="bar">
   <button id="prev" aria-label="Página anterior">&larr;</button>
   <span id="count" class="mono">1 / 1</span>
-  <button id="next" aria-label="Página siguiente">&rarr;</button>
+  <button id="next" class="pulse" aria-label="Página siguiente">&rarr;</button>
 </div>
-<div class="hint mono" id="hint">Tocá o arrastrá la esquina para pasar de página</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Antes y después">
+  <button class="close" id="lb-close">Cerrar ✕</button>
+  <img id="lb-img" alt="">
+  <div class="tabs">
+    <button data-k="antes" class="is-on">Antes</button>
+    <button data-k="despues">Después</button>
+  </div>
+</div>
 
 <script src="page-flip.js"></script>
 <script>
 const P = '/assets/images/proyectos/';
 const M = '/assets/images/materiales/';
 const FOOT = 'Lucía Da Silva | Diseñadora de Interiores | Portafolio Académico y Profesional';
+const pad = n => String(n).padStart(2,'0');
 
 const ICON = {
   wa:   '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg>',
   mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>',
   web:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>'
 };
+const WA = 'https://wa.me/5491135659808?text=' + encodeURIComponent('Hola Lucía, vi tu portfolio y me gustaría hablar con vos.');
 const CONTACT = `
-  <div>${ICON.wa}+54 9 11 3565 9808</div>
-  <div>${ICON.mail}hola@luciadasilvaestudio.com.ar</div>
-  <div>${ICON.web}luciadasilvaestudio.com.ar</div>`;
+  <a href="${WA}" target="_blank" rel="noopener">${ICON.wa}+54 9 11 3565 9808</a>
+  <a href="mailto:hola@luciadasilvaestudio.com.ar">${ICON.mail}hola@luciadasilvaestudio.com.ar</a>
+  <a href="/" target="_blank">${ICON.web}luciadasilvaestudio.com.ar</a>`;
 
-// Proyectos nuevos (cada uno ocupa un pliego: texto a la izquierda, imágenes a la derecha)
-const NUEVOS = [
-  { t:'Hotel Land Express', sub:'Interiorismo Integral Hospitality', loc:'Neuquén | 2026',
+/* ---------- Proyectos armados en HTML (pliego: texto a la izquierda, imágenes a la derecha) ---------- */
+const H = {
+  hotel: { t:'Hotel Land Express', sub:'Interiorismo Integral Hospitality', loc:'Neuquén | 2026',
     p:'Renovamos 14 habitaciones de hotel a partir de intervenciones puntuales que, sumadas, generaron un antes y un después: cielorraso de junta tomada con molduras, empapelado símil lino en tonos claros y luz cálida en lugar de fría. Los apliques se reemplazaron por spots en el cielorraso, fuera del alcance de la mano, pensando en la durabilidad de un espacio con mucho tránsito.',
-    fig:{src:P+'hotel-land-express/antes.jpg', cap:'Antes'},
-    imgs:[{src:P+'hotel-land-express/despues.jpg'}], tall:true, cap:'Después — Habitación remodelada',
-    idx:'Hotel Land Express - Interiorismo Integral Hospitality' },
-  { t:'MUD', sub:'Propuesta de Interiorismo Comercial', loc:'Madrid | 2024',
+    fig:{src:P+'hotel-land-express/detalle.jpg', cap:'Detalle de habitación remodelada'}, antes:true,
+    imgs:[{src:P+'hotel-land-express/despues.jpg'}], tall:true, cap:'Habitación remodelada' },
+  mud: { t:'MUD', sub:'Propuesta de Interiorismo Comercial', loc:'Madrid | 2024',
     p:'Un bar abierto de la mañana a la noche en la planta baja de Mudrá, restaurante gourmet a puertas cerradas. Buscamos un espacio ágil y con carácter, con grandes ventanales a la calle y pensado para DJs en vivo. El metal marca el pulso urbano y dialoga con elementos orgánicos que retoman la esencia plant-based de Mudrá. En colaboración con Lic. Ana Giorgini.',
-    fig:{src:P+'mud/planta.jpg', cap:'Planta general'},
-    imgs:[{src:P+'mud/barra.jpg', cap:'Barra'}],
-    idx:'MUD - Asesoría Interiorismo Comercial' },
-  { t:'Terraza', sub:'Interiorismo Integral Residencial', loc:'Neuquén Capital | 2026',
+    fig:{src:P+'mud/planta.jpg', cap:'Planta general'}, imgs:[{src:P+'mud/barra.jpg', cap:'Barra'}] },
+  terraza: { t:'Terraza', sub:'Interiorismo Integral Residencial', loc:'Neuquén Capital | 2026',
     p:'Interiorismo integral con obra para un departamento a estrenar. Diseñamos a medida el mueble de ingreso, el rack de TV, el cabecero y un divisor con escritorio para la habitación de huéspedes, en armonía con el mobiliario de los usuarios. Sobre todo buscamos calidez: estética, práctica y funcional. En colaboración con Arq. Clara Tacco.',
     fig:{src:P+'terraza/dormitorio-principal.jpg', cap:'Dormitorio principal'},
-    imgs:[{src:P+'terraza/living-comedor.jpg', cap:'Living comedor'},{src:P+'terraza/dormitorio-huespedes.jpg', cap:'Dormitorio de huéspedes'}],
-    idx:'Terraza - Interiorismo Integral Residencial' },
-  { t:'3 de Febrero', sub:'Diseño de Mobiliario y Renderizado', loc:'San Isidro, Buenos Aires | 2026',
+    imgs:[{src:P+'terraza/living-comedor.jpg', cap:'Living comedor'},{src:P+'terraza/dormitorio-huespedes.jpg', cap:'Dormitorio de huéspedes'}] },
+  febrero: { t:'3 de Febrero', sub:'Diseño de Mobiliario y Renderizado', loc:'San Isidro, Buenos Aires | 2026',
     p:'Asesoría para el diseño de mobiliario a medida y el renderizado de toda la casa, buscando un espacio más limpio, funcional y minimalista. La madera y los materiales naturales aportan la calidez que equilibra ese minimalismo. El rack de TV y el cabecero con mesitas de luz sintetizan esa combinación.',
     fig:{src:P+'3-de-febrero/cocina.jpg', cap:'Cocina'},
-    imgs:[{src:P+'3-de-febrero/living.jpg', cap:'Living'},{src:P+'3-de-febrero/dormitorio-principal.jpg', cap:'Dormitorio principal'}],
-    idx:'3 de Febrero - Mobiliario + Renderizado' },
-  { t:'SA', sub:'Modelado 3D y Renderizado', loc:'Buenos Aires | 2026',
+    imgs:[{src:P+'3-de-febrero/living.jpg', cap:'Living'},{src:P+'3-de-febrero/dormitorio-principal.jpg', cap:'Dormitorio principal'}] },
+  // TotalEnergies: se muestra cuando haya fotos (completar "imgs" y "fig")
+  total: { t:'TotalEnergies', sub:'Dirección de Obra — Montaje de Stand', loc:'AOG Patagonia, Neuquén | 2026',
+    p:'Dirección de obra del montaje de un stand de 90 m² para TotalEnergies en la AOG Patagonia 2026, junto a Artek. Coordinamos a los gremios en el predio, controlamos cada etapa contra planos y cronograma, y entregamos el stand listo para la apertura de la exposición.',
+    fig:null, imgs:[] },
+  sa: { t:'SA', sub:'Modelado 3D y Renderizado', loc:'Buenos Aires | 2026',
     p:'Modelado y renderizado exterior para Melben Estudio. Una casa minimalista en diálogo con la naturaleza: un volumen grafito que se aligera con madera en las aberturas y se abre por completo a una galería que conecta living, comedor y cocina con el jardín.',
-    fig:{src:P+'santa-ana/fachada-frontal.jpg', cap:'Fachada frontal'},
-    imgs:[{src:P+'santa-ana/fachada-posterior.jpg', cap:'Fachada posterior'}],
-    idx:'SA - Modelado 3D + Renderizado' },
-  { t:'Alerces', sub:'Asesoría de Interiorismo y Renderizado', loc:'Villa La Angostura | 2025',
-    p:'Asesoramos y renderizamos los ambientes de una residencia vacacional en la cordillera patagónica. Un estilo con acento alpino y calidez de cabaña: maderas cálidas, líneas simples y una atmósfera acogedora para disfrutar frente a la montaña.',
-    fig:{src:M+'nogal.webp', cap:'Nogal', swatch:true},
-    imgs:[{src:P+'alerces/living.jpg', cap:'Living'}],
-    idx:'Alerces - Asesoría + Renderizado' },
-  { t:'Amigó', sub:'Asesoría de Interiorismo Residencial', loc:'Barcelona | 2025',
+    fig:{src:P+'santa-ana/fachada-frontal.jpg', cap:'Fachada frontal'}, imgs:[{src:P+'santa-ana/fachada-posterior.jpg', cap:'Fachada posterior'}] },
+  amigo: { t:'Amigó', sub:'Asesoría de Interiorismo Residencial', loc:'Barcelona | 2025',
     p:'Rediseñamos el dormitorio de una adolescente en plena transición de niña a joven, con un espacio más neutro que acompañe sus cambios. Optimizamos la zona de estudio en un espacio acotado, con una estética clásica y un toque sofisticado, siempre en diálogo con los gustos de la usuaria.',
-    fig:{src:M+'boucle.webp', cap:'Bouclé', swatch:true},
-    imgs:[{src:P+'amigo/dormitorio-juvenil.jpg', cap:'Dormitorio juvenil'}],
-    idx:'Amigó - Asesoría Interiorismo Residencial' },
-  { t:'Arenales', sub:'Diseño de Mobiliario', loc:'Buenos Aires | 2024',
+    fig:{src:M+'boucle.webp', cap:'Bouclé', swatch:true}, imgs:[{src:P+'amigo/dormitorio-juvenil.jpg', cap:'Dormitorio juvenil'}] },
+  alerces: { t:'Alerces', sub:'Asesoría de Interiorismo y Renderizado', loc:'Villa La Angostura | 2025',
+    p:'Asesoramos y renderizamos los ambientes de una residencia vacacional en la cordillera patagónica. Un estilo con acento alpino y calidez de cabaña: maderas cálidas, líneas simples y una atmósfera acogedora para disfrutar frente a la montaña.',
+    fig:{src:M+'nogal.webp', cap:'Nogal', swatch:true}, imgs:[{src:P+'alerces/living.jpg', cap:'Living'}] },
+  arenales: { t:'Arenales', sub:'Diseño de Mobiliario', loc:'Buenos Aires | 2024',
     p:'Relevamos todo lo que el usuario necesitaba guardar y diseñamos un vestidor a medida: espacio de colgado, cajones, guardado para calzado y compartimentos superiores para maletas. Materiales de la mejor calidad, con una estética nórdica y escandinava.',
-    fig:{src:M+'roble-blanco.webp', cap:'Roble blanco', swatch:true},
-    imgs:[{src:P+'arenales/vestidor.jpg', cap:'Vestidor'}],
-    idx:'Arenales - Diseño de Mobiliario' }
+    fig:{src:M+'roble-blanco.webp', cap:'Roble blanco', swatch:true}, imgs:[{src:P+'arenales/vestidor.jpg', cap:'Vestidor'}] }
+};
+
+const textPage = x => {
+  const fig = x.fig ? `<figure class="${x.fig.swatch?'swatch':''}"><img src="${x.fig.src}" alt="${x.fig.cap}" draggable="false"><figcaption>${x.fig.cap}</figcaption></figure>` : '';
+  const btn = x.antes ? `<button class="btn-antes" data-antes>Ver el antes <span>→</span></button>` : '';
+  return { html:`<div class="pg ptext"><h2>${x.t}</h2><div class="sub">${x.sub}</div><div class="loc">${x.loc}</div><p>${x.p}</p>${btn}${fig}</div>` };
+};
+const imgPage = (imgs, tall, cap) => ({
+  photo: !!tall, cap,
+  html:`<div class="pg pimg ${tall?'tall':''}">${imgs.map(m => `<img src="${m.src}" alt="${m.cap||''}" draggable="false">${m.cap && !tall ? `<div class="cap">${m.cap}</div>`:''}`).join('')}</div>`
+});
+const proj = (k, label) => {
+  const x = H[k];
+  if (!x.imgs.length) return null;               // sin fotos todavía: no se muestra
+  return { label, pages:[ textPage(x), imgPage(x.imgs, x.tall, x.cap) ] };
+};
+const pdf = (label, from, to, titleAt=0) => {
+  const pages = []; for (let n = from; n <= to; n++) pages.push({ pdf:n });
+  return { label, pages, titleAt };
+};
+
+/* ---------- Orden del libro: primero lo más grande y llamativo ---------- */
+const SECCIONES = [
+  proj('hotel',   'Hotel Land Express - Interiorismo Integral Hospitality'),
+  proj('mud',     'MUD - Asesoría Interiorismo Comercial'),
+  proj('terraza', 'Terraza - Interiorismo Integral Residencial'),
+  proj('febrero', '3 de Febrero - Mobiliario + Renderizado'),
+  pdf('Dentsply Sirona - Asesoría Interiorismo Comercial', 22, 25),
+  proj('total',   'TotalEnergies - Dirección de Obra de Stand'),
+  proj('sa',      'SA - Modelado 3D + Renderizado'),
+  { label:'SP - Modelado 3D + Renderizado', pages:[
+      { pdf:26 },
+      imgPage([{src:'img/sp/galeria.jpg', cap:'Planta de living, comedor, cocina y galería'}]),
+      imgPage([{src:P+'san-pablo/general.jpg', cap:'Living comedor'},{src:P+'san-pablo/hacia-cocina.jpg', cap:'Hacia la cocina'}]),
+      imgPage([{src:P+'san-pablo/detalle-isla.jpg', cap:'Isla de cocina'}]) ] },
+  pdf('Ecléctica Fusión - Asesoría Interiorismo Residencial', 6, 9, 1),
+  pdf('Bar Orgánico - Asesoría Interiorismo Comercial', 10, 13),
+  pdf('VJ - Modelado 3D + Renderizado', 14, 21),
+  pdf('Caracol - Asesoría Interiorismo Residencial', 34, 37),
+  pdf('Revear - Asesoría Interiorismo Comercial', 38, 39),
+  proj('amigo',    'Amigó - Asesoría Interiorismo Residencial'),
+  proj('alerces',  'Alerces - Asesoría + Renderizado'),
+  proj('arenales', 'Arenales - Diseño de Mobiliario'),
+  pdf('Modular Minimalista - Diseño de Mobiliario', 30, 33)
+].filter(Boolean);
+
+/* ---------- Armado ---------- */
+const pages = [
+  { pdf:1, bare:true }, { pdf:2 }, { index:true }, { pdf:4 },
+  { pdf:5, cv:true }
 ];
+const indexItems = [{ label:'Currículum Vitae', at:4 }];
+SECCIONES.forEach(s => {
+  indexItems.push({ label:s.label, at: pages.length + (s.titleAt || 0) });
+  pages.push(...s.pages);
+});
+pages.push({ pdf:40, back:true, bare:true });
 
-const INDICE_PDF = [
-  ['Currículum Vitae','04'],
-  ['Ecléctica Fusión - Asesoría Interiorismo Residencial','06'],
-  ['Bar Orgánico - Asesoría Interiorismo Comercial','09'],
-  ['VJ - Modelado 3D + Renderizado','13'],
-  ['Dentsply Sirona - Asesoría Interiorismo Comercial','21'],
-  ['SP - Modelado 3D + Renderizado','25'],
-  ['Modular Minimalista - Diseño de Mobiliario','29'],
-  ['Caracol - Asesoría Interiorismo Residencial','33'],
-  ['Revear - Asesoría Interiorismo Comercial','37']
-];
-const pad = n => String(n).padStart(2,'0');
-const FIRST_NEW = 39; // número impreso de la primera página nueva
-
-const pages = [];
-const img = n => `<img class="full" src="img/p-${pad(n)}.jpg" alt="Página ${n-1}" draggable="false">`;
-
-for (let n = 1; n <= 39; n++) {
-  if (n === 3) {
-    const li = INDICE_PDF.map(([a,b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('') +
-      NUEVOS.map((x,i) => `<li class="new"><span>${x.idx}</span><span>${pad(FIRST_NEW + i*2)}</span></li>`).join('');
-    pages.push(`<div class="pg indice"><h2>ÍNDICE</h2><ul>${li}</ul><span class="num">02</span></div>`);
-  } else if (n === 5) {
-    // CV: contacto y herramientas actualizados
-    pages.push(`<div class="patched">${img(5)}
-      <div class="patch" style="left:8%;top:33.3%;width:40%;height:12%"></div>
-      <div class="contact" style="left:9.3%;top:33.8%">${CONTACT}</div>
-      <div class="patch" style="left:56%;top:45.9%;width:30%;height:2.6%"></div>
-      <div class="tool" style="left:57%;top:46.2%">SketchUp, Enscape &amp; V-Ray</div>
-    </div>`);
-  } else {
-    pages.push(img(n));
-  }
+const pdfImg = n => `<img class="full" src="img/p-${pad(n)}.jpg" alt="" draggable="false">`;
+// tapa el número viejo del PDF con un pedacito de la misma hoja (tomado de un poco más arriba)
+function numPatch(n, side) {
+  const L = side === 'l' ? 7.2 : 88.6, T = 94.7, W = 3.6, Hh = 2.3, D = 3.2;
+  const bx = L / (100 - W) * 100, by = (T - D) / (100 - Hh) * 100;
+  return `<div class="patch" style="left:${L}%;top:${T}%;width:${W}%;height:${Hh}%;background:url(img/p-${pad(n)}.jpg) no-repeat ${bx}% ${by}% / ${100/W*100}% ${100/Hh*100}%"></div>`;
 }
 
-NUEVOS.forEach((x, i) => {
-  const a = FIRST_NEW + i*2, b = a + 1;
-  const fig = x.fig ? `<figure class="${x.fig.swatch?'swatch':''}"><img src="${x.fig.src}" alt="${x.fig.cap}" draggable="false"><figcaption>${x.fig.cap}</figcaption></figure>` : '';
-  pages.push(`<div class="pg ptext"><h2>${x.t}</h2><div class="sub">${x.sub}</div><div class="loc">${x.loc}</div><p>${x.p}</p>${fig}<span class="num">${pad(a)}</span></div>`);
-  const ims = x.imgs.map(m => `<img src="${m.src}" alt="${m.cap||x.t}" draggable="false">${m.cap && !x.tall ? `<div class="cap">${m.cap}</div>`:''}`).join('');
-  pages.push(`<div class="pg pimg ${x.tall?'tall':''}">${ims}<span class="foot"${x.tall?' style="color:#fff"':''}><b>${pad(b)}</b>${x.tall ? x.cap : FOOT}</span></div>`);
-});
-
-// contratapa con datos actualizados (el parche copia la textura de más abajo de la misma página)
-pages.push(`<div class="patched">${img(40)}
-  <div class="patch" style="left:9%;top:8.3%;width:45%;height:13.5%;background:url(img/p-40.jpg) no-repeat;background-size:1100% 740.7%;background-position:9.9% 36%"></div>
-  <div class="contact" style="left:11%;top:8.6%">${CONTACT}</div>
-</div>`);
+const html = pages.map((pg, i) => {
+  const side = i % 2 ? 'l' : 'r';      // índice impar = página izquierda
+  const n = pad(i);
+  let inner;
+  if (pg.index) {
+    inner = `<div class="pg indice"><h2>ÍNDICE</h2>${indexItems.map(it =>
+      `<a href="#" data-go="${it.at}"><span>${it.label}</span><span>${pad(it.at)}</span></a>`).join('')}</div>`;
+  } else if (pg.pdf && pg.back) {
+    inner = `<div class="pg">${pdfImg(40)}
+      <div class="patch" style="left:9%;top:8.3%;width:45%;height:13.5%;background:url(img/p-40.jpg) no-repeat 9.9% 36% / 1100% 740.7%"></div>
+      <div class="contact" style="left:11%;top:8.6%">${CONTACT}</div></div>`;
+  } else if (pg.pdf) {
+    inner = `<div class="pg">${pdfImg(pg.pdf)}`;
+    if (pg.cv) inner += `
+      <div class="patch" style="left:8%;top:33.3%;width:40%;height:12%;background:#fff"></div>
+      <div class="contact" style="left:9.3%;top:33.8%">${CONTACT}</div>
+      <div class="patch" style="left:56%;top:45.9%;width:30%;height:2.6%;background:#fff"></div>
+      <div class="tool" style="left:57%;top:46.2%">SketchUp, Enscape &amp; V-Ray</div>`;
+    if (!pg.bare) inner += numPatch(pg.pdf, side) + `<span class="num ${side}" data-pdf="${pg.pdf}">${n}</span>`;
+    inner += `</div>`;
+  } else {
+    inner = pg.html.replace(/<\/div>$/, '') +
+      (side === 'l'
+        ? `<span class="num l">${n}</span>${pg.photo ? '' : `<span class="foot">${FOOT}</span>`}`
+        : `<span class="num r">${n}</span>`) + `</div>`;
+    if (pg.photo) inner = inner.replace('class="pg ', 'class="pg on-photo ');
+  }
+  // índice: también va su número
+  if (pg.index) inner = inner.replace(/<\/div>$/, `<span class="num r">${n}</span></div>`);
+  return `<div class="page"${i===0||i===pages.length-1?' data-density="hard"':''}>${inner}</div>`;
+}).join('');
 
 const book = document.getElementById('book');
-book.innerHTML = pages.map((h, i) =>
-  `<div class="page"${i===0||i===pages.length-1?' data-density="hard"':''}>${h}</div>`).join('');
+book.innerHTML = html;
 
-// tamaño: que el libro entre entero en la pantalla
+// número en blanco cuando cae sobre una foto oscura
+book.querySelectorAll('.num[data-pdf]').forEach(el => {
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement('canvas'); c.width = 40; c.height = 40;
+    const x = c.getContext('2d');
+    const sx = (el.classList.contains('l') ? 0.072 : 0.886) * im.width;
+    x.drawImage(im, sx, 0.92 * im.height, 0.036 * im.width, 0.05 * im.height, 0, 0, 40, 40);
+    const d = x.getImageData(0, 0, 40, 40).data; let s = 0;
+    for (let i = 0; i < d.length; i += 4) s += d[i] + d[i+1] + d[i+2];
+    if (s / (d.length / 4) / 3 < 150) el.style.color = '#fff';
+  };
+  im.src = `img/p-${pad(+el.dataset.pdf)}.jpg`;
+});
+
+/* ---------- Libro ---------- */
 const RATIO = 612/792;
 function fit() {
   const st = document.querySelector('.stage');
   const h = st.clientHeight - 16, w = st.clientWidth - 8;
   const single = w < 700;
-  let pw = Math.min(h * RATIO, single ? w : w / 2);
-  book.style.width = Math.floor(single ? pw : pw * 2) + 'px';
-  book.style.height = Math.floor(pw / RATIO) + 'px';
-  return { pw: Math.floor(pw), single };
+  const pw = Math.floor(Math.min(h * RATIO, single ? w : w / 2));
+  return { pw, single };
 }
 const f = fit();
 const flip = new St.PageFlip(book, {
@@ -246,18 +349,45 @@ flip.loadFromHTML(book.querySelectorAll('.page'));
 
 const count = document.getElementById('count');
 const total = pages.length;
+const help = document.getElementById('help');
+const hideHelp = () => help.classList.add('is-hidden');
+if (f.single) document.getElementById('help-text').textContent = 'Deslizá la hoja hacia un costado para pasar de página';
+help.onclick = hideHelp;
+setTimeout(hideHelp, 9000);
+
 function upd() { count.textContent = (flip.getCurrentPageIndex() + 1) + ' / ' + total; }
-flip.on('flip', () => { upd(); document.getElementById('hint').style.opacity = 0; });
+flip.on('flip', () => { upd(); hideHelp(); });
+flip.on('changeState', e => { if (e.data !== 'read') hideHelp(); });
 upd();
 document.getElementById('prev').onclick = () => flip.flipPrev();
 document.getElementById('next').onclick = () => flip.flipNext();
 document.addEventListener('keydown', e => {
+  if (lb.classList.contains('is-open')) { if (e.key === 'Escape') closeLb(); return; }
   if (e.key === 'ArrowRight') flip.flipNext();
   if (e.key === 'ArrowLeft') flip.flipPrev();
 });
-setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
 
-// al girar el celular o cambiar el tamaño de la ventana, se rearma
+// índice: cada proyecto lleva a su página
+book.addEventListener('click', e => {
+  const a = e.target.closest('[data-go]');
+  if (a) { e.preventDefault(); flip.flip(+a.dataset.go); }
+  if (e.target.closest('[data-antes]')) openLb('antes');
+});
+
+/* ---------- Antes / después del hotel ---------- */
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
+const LB = { antes:P+'hotel-land-express/antes.jpg', despues:P+'hotel-land-express/despues.jpg' };
+function show(k) {
+  lbImg.src = LB[k]; lbImg.alt = k === 'antes' ? 'Habitación antes de la remodelación' : 'Habitación después de la remodelación';
+  lb.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('is-on', b.dataset.k === k));
+}
+function openLb(k) { show(k); lb.classList.add('is-open'); }
+function closeLb() { lb.classList.remove('is-open'); }
+lb.querySelectorAll('.tabs button').forEach(b => b.onclick = () => show(b.dataset.k));
+document.getElementById('lb-close').onclick = closeLb;
+lb.onclick = e => { if (e.target === lb) closeLb(); };
+
+// al girar el celular o cambiar el ancho de la ventana, se rearma
 // (solo si cambia el ancho: en el celular la barra del navegador cambia el alto al hacer scroll)
 let lastW = innerWidth, rt;
 addEventListener('resize', () => {

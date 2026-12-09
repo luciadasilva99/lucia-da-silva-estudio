@@ -89,10 +89,10 @@
   .stage { transition:--lx .8s cubic-bezier(.4,0,.2,1), --ly .8s, --lr .8s; }
   .light, .glow { position:fixed; inset:0; pointer-events:none; z-index:3; }
   .light { background:radial-gradient(circle var(--lr) at var(--lx) var(--ly),
-      rgb(255,246,230) 0, rgb(255,240,218) 42%, rgb(226,200,166) 72%, rgb(186,156,120) 100%);
+      rgb(255,246,230) 0, rgb(255,241,220) 30%, rgb(240,220,192) 55%, rgb(220,194,160) 78%, rgb(196,166,130) 100%);
     mix-blend-mode:multiply; }
   .glow { background:radial-gradient(circle var(--lr) at var(--lx) var(--ly),
-      rgba(255,206,140,.30) 0, rgba(255,196,124,.20) 45%, rgba(255,186,110,.06) 75%, rgba(255,180,100,0) 100%);
+      rgba(255,206,140,.30) 0, rgba(255,198,126,.22) 35%, rgba(255,190,114,.10) 65%, rgba(255,184,104,.03) 85%, rgba(255,180,100,0) 100%);
     mix-blend-mode:screen; }
   .no-anim #bookwrap { transition:none !important; }
   @media (prefers-reduced-motion:reduce) { #bookwrap { transition:none; } }
@@ -563,7 +563,7 @@ function placeDesk(closed) {
   const so = stage.getBoundingClientRect();
   stage.style.setProperty('--lx', (so.left + Lc + f.pw * 0.47) + 'px');
   stage.style.setProperty('--ly', (so.top + top + bh * 0.44) + 'px');
-  stage.style.setProperty('--lr', Math.round(bh * 0.5) + 'px');
+  stage.style.setProperty('--lr', Math.round(bh * 0.72) + 'px');
 }
 flip.on('changeState', e => { if (e.data !== 'read') hideHelp(); });
 upd();

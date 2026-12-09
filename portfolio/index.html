@@ -37,25 +37,42 @@
   .top a { color:var(--ink); text-decoration:none; }
   .mono { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
   .stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 12px; position:relative; }
+  /* libro apoyado en la mesa: canto de hojas apiladas + sombra de contacto, con la luz viniendo de arriba a la izquierda */
   #bookwrap { position:relative; z-index:2; transition:transform .8s cubic-bezier(.4,0,.2,1);
-    filter:drop-shadow(0 2px 2px rgba(40,25,12,.28)) drop-shadow(0 16px 22px rgba(40,25,12,.32)); }
+    filter:drop-shadow(1px 1px 0 #eee6d8) drop-shadow(1px 1px 0 #e3d9c7) drop-shadow(1px 1px 0 #d8ccb6) drop-shadow(1px 1px 0 #cdbfa6)
+           drop-shadow(2px 3px 2px rgba(35,22,10,.35)) drop-shadow(14px 20px 26px rgba(35,22,10,.38)); }
 
-  /* escena de mesa (solo en pantallas anchas; nunca achica el libro) */
+  /* papel real: tono hueso, grano mate y sombra del lomo (nada de blanco digital) */
+  .page::after { content:''; position:absolute; inset:0; pointer-events:none; z-index:20;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(rgba(238,229,212,.34), rgba(238,229,212,.34));
+    mix-blend-mode:multiply; }
+  .page.--left::after { background:
+      linear-gradient(to left, rgba(70,48,25,.22), rgba(70,48,25,.06) 4%, rgba(0,0,0,0) 10%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(rgba(238,229,212,.34), rgba(238,229,212,.34)); }
+  .page.--right::after { background:
+      linear-gradient(to right, rgba(70,48,25,.24), rgba(70,48,25,.07) 4%, rgba(0,0,0,0) 10%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(rgba(238,229,212,.34), rgba(238,229,212,.34)); }
+  .page.--hard::after { background:
+      linear-gradient(135deg, rgba(255,255,255,0) 40%, rgba(60,40,20,.06)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(rgba(236,226,208,.4), rgba(236,226,208,.4)); }
+
+  /* escena de mesa (nunca achica el libro) */
   .desk { position:absolute; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
   .vignette { position:fixed; inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(45,28,12,.28) 100%); }
-  .lamp, .candle { position:absolute; display:none; transition:left .8s cubic-bezier(.4,0,.2,1), top .8s; }
-  .wide .lamp, .wide .candle { display:block; }
-  .candle .fl { transform-origin:110px 112px; animation:flicker 2.6s ease-in-out infinite; }
-  .candle .halo { transform-origin:center; animation:breathe 3.4s ease-in-out infinite; }
-  @keyframes flicker { 0%,100% { transform:scale(1,1) rotate(0); } 25% { transform:scale(.92,1.08) rotate(-4deg); } 55% { transform:scale(1.06,.94) rotate(3deg); } 80% { transform:scale(.96,1.05) rotate(-2deg); } }
-  @keyframes breathe { 0%,100% { opacity:.9; } 50% { opacity:1; transform:scale(1.04); } }
-  /* luz cálida de la lámpara sobre las hojas: suave para no molestar la lectura */
-  .light { position:absolute; inset:0; pointer-events:none; z-index:3; display:none;
-    background:radial-gradient(circle at var(--lx,30%) var(--ly,25%), rgba(255,200,130,.2) 0, rgba(255,190,120,.08) 32%, rgba(0,0,0,0) 60%);
+  /* lámpara y vela dibujadas: ocultas hasta tener fotos reales */
+  .lamp, .candle { display:none !important; }
+  /* luz cálida de lámpara que cae sobre las hojas desde arriba a la izquierda, y se apaga hacia abajo a la derecha */
+  .light { position:fixed; inset:0; pointer-events:none; z-index:3;
+    background:
+      radial-gradient(ellipse 85% 95% at var(--lx,32%) var(--ly,22%), rgba(255,232,196,.55) 0, rgba(250,222,184,.35) 30%, rgba(205,178,145,.3) 65%, rgba(130,100,70,.42) 100%);
     mix-blend-mode:multiply; }
-  .wide .light { display:block; }
-  .no-anim #bookwrap, .no-anim .lamp, .no-anim .candle { transition:none !important; }
-  @media (prefers-reduced-motion:reduce) { .candle .fl, .candle .halo { animation:none; } #bookwrap { transition:none; } }
+  .no-anim #bookwrap { transition:none !important; }
+  @media (prefers-reduced-motion:reduce) { #bookwrap { transition:none; } }
   .bar { height:64px; flex:none; display:flex; align-items:center; justify-content:center; gap:22px; }
   .bar button {
     width:40px; height:40px; border-radius:50%; border:1px solid rgba(33,28,22,.28);
@@ -65,6 +82,8 @@
   .bar button.pulse { animation:pulse 1.6s ease-in-out 4; }
   @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(107,69,48,.45); } 50% { box-shadow:0 0 0 10px rgba(107,69,48,0); } }
   #count { min-width:80px; text-align:center; }
+  .bar button.pill { width:auto; border-radius:20px; padding:0 16px; font-size:10.5px; position:absolute; left:clamp(16px,3vw,40px); }
+  .bar { position:relative; }
 
   /* cartel de ayuda */
   .help {
@@ -110,8 +129,12 @@
   .indice, .ptext { display:flex; flex-direction:column; justify-content:center; align-items:stretch; }
   .indice { padding:12cqw 10cqw; }
   .indice h2 { font-weight:300; font-size:3.4cqw; margin-bottom:5.5cqw; }
-  .indice a { display:flex; justify-content:space-between; font-weight:300; font-size:2.05cqw; color:#555; text-decoration:none; margin-bottom:2.35cqw; transition:color .2s; }
-  .indice a:hover { color:var(--clay); }
+  .indice a { display:flex; justify-content:space-between; align-items:center; font-weight:300; font-size:2.05cqw; color:#555; text-decoration:none;
+    margin:0 -1.6cqw .9cqw; padding:.7cqw 1.6cqw; border-radius:.8cqw; transition:color .2s, background .2s; }
+  .indice a .go { font-family:'IBM Plex Mono', monospace; font-size:1.35cqw; letter-spacing:.12em; text-transform:uppercase; opacity:0; margin-left:1.4cqw; transition:opacity .2s; white-space:nowrap; }
+  .indice a:hover { color:var(--clay); background:rgba(107,69,48,.09); }
+  .indice a:hover .go { opacity:1; }
+  .indice .hint { font-family:'IBM Plex Mono', monospace; font-size:1.3cqw; letter-spacing:.12em; text-transform:uppercase; color:#9a8f82; margin:-3.6cqw 0 3.4cqw; }
 
   /* proyecto: página de texto */
   .ptext { padding:12cqw 15cqw; }
@@ -222,6 +245,7 @@
 </div>
 
 <div class="bar">
+  <button id="toindex" class="mono pill" aria-label="Volver al índice">Índice</button>
   <button id="prev" aria-label="Página anterior">&larr;</button>
   <span id="count" class="mono">1 / 1</span>
   <button id="next" class="pulse" aria-label="Página siguiente">&rarr;</button>
@@ -361,8 +385,8 @@ const html = pages.map((pg, i) => {
   const n = pad(i);
   let inner;
   if (pg.index) {
-    inner = `<div class="pg indice"><h2>ÍNDICE</h2>${indexItems.map(it =>
-      `<a href="#" data-go="${it.at}"><span>${it.label}</span><span>${pad(it.at)}</span></a>`).join('')}</div>`;
+    inner = `<div class="pg indice"><h2>ÍNDICE</h2><p class="hint">Hacé clic en un proyecto para ir directo a su página</p>${indexItems.map(it =>
+      `<a href="#" data-go="${it.at}" title="Ir a la página ${pad(it.at)}"><span>${it.label}</span><span><span class="go">Ir a la página →</span>${pad(it.at)}</span></a>`).join('')}</div>`;
   } else if (pg.pdf && pg.back) {
     inner = `<div class="pg">${pdfImg(40)}
       <div class="patch" style="left:9%;top:8.3%;width:45%;height:13.5%;background:url(img/p-40.jpg) no-repeat 9.9% 36% / 1100% 740.7%"></div>
@@ -485,6 +509,7 @@ function placeDesk(closed) {
 flip.on('changeState', e => { if (e.data !== 'read') hideHelp(); });
 upd();
 document.getElementById('prev').onclick = () => flip.flipPrev();
+document.getElementById('toindex').onclick = () => flip.flip(2);
 document.getElementById('next').onclick = () => flip.flipNext();
 // rueda del mouse: una página por cada giro (con pausa para que no saltee de a varias)
 let wheelLock = false;

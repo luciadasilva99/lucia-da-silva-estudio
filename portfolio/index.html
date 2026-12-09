@@ -208,13 +208,13 @@ const H = {
     fig:{src:P+'santa-ana/fachada-frontal.jpg', cap:'Fachada frontal'}, imgs:[{src:P+'santa-ana/fachada-posterior.jpg', cap:'Fachada posterior'}] },
   amigo: { t:'Amigó', sub:'Asesoría de Interiorismo Residencial', loc:'Barcelona | 2025',
     p:'Rediseñamos el dormitorio de una adolescente en plena transición de niña a joven, con un espacio más neutro que acompañe sus cambios. Optimizamos la zona de estudio en un espacio acotado, con una estética clásica y un toque sofisticado, siempre en diálogo con los gustos de la usuaria.',
-    fig:{src:M+'boucle.webp', cap:'Bouclé', swatch:true}, imgs:[{src:P+'amigo/dormitorio-juvenil.jpg', cap:'Dormitorio juvenil'}] },
+    fig:null, imgs:[{src:P+'amigo/dormitorio-juvenil.jpg', cap:'Dormitorio juvenil'}] },
   alerces: { t:'Alerces', sub:'Asesoría de Interiorismo y Renderizado', loc:'Villa La Angostura | 2025',
     p:'Asesoramos y renderizamos los ambientes de una residencia vacacional en la cordillera patagónica. Un estilo con acento alpino y calidez de cabaña: maderas cálidas, líneas simples y una atmósfera acogedora para disfrutar frente a la montaña.',
-    fig:{src:M+'nogal.webp', cap:'Nogal', swatch:true}, imgs:[{src:P+'alerces/living.jpg', cap:'Living'}] },
+    fig:null, imgs:[{src:P+'alerces/living.jpg', cap:'Living'}] },
   arenales: { t:'Arenales', sub:'Diseño de Mobiliario', loc:'Buenos Aires | 2024',
     p:'Relevamos todo lo que el usuario necesitaba guardar y diseñamos un vestidor a medida: espacio de colgado, cajones, guardado para calzado y compartimentos superiores para maletas. Materiales de la mejor calidad, con una estética nórdica y escandinava.',
-    fig:{src:M+'roble-blanco.webp', cap:'Roble blanco', swatch:true}, imgs:[{src:P+'arenales/vestidor.jpg', cap:'Vestidor'}] }
+    fig:null, imgs:[{src:P+'arenales/vestidor.jpg', cap:'Vestidor'}] }
 };
 
 const textPage = x => {
@@ -250,9 +250,9 @@ const SECCIONES = [
   proj('sa',      'SA - Modelado 3D + Renderizado'),
   { label:'SP - Modelado 3D + Renderizado', pages:[
       { pdf:26 },
-      imgPage([{src:'img/sp/galeria.jpg', cap:'Planta de living, comedor, cocina y galería'}]),
-      imgPage([{src:P+'san-pablo/general.jpg', cap:'Living comedor'},{src:P+'san-pablo/hacia-cocina.jpg', cap:'Hacia la cocina'}]),
-      imgPage([{src:P+'san-pablo/detalle-isla.jpg', cap:'Isla de cocina'}]) ] },
+      imgPage([{src:'img/sp/galeria.jpg', cap:'Planta de living, comedor, cocina y galería'},{src:'img/sp/render-2.jpg', cap:'Comedor'}]),
+      imgPage([{src:'img/sp/render-1.jpg', cap:'Cocina'},{src:'img/sp/render-4.jpg', cap:'Isla de cocina hacia el living'}]),
+      imgPage([{src:'img/sp/render-3.jpg', cap:'Living'}]) ] },
   pdf('Ecléctica Fusión - Asesoría Interiorismo Residencial', 6, 9, 1),
   pdf('Bar Orgánico - Asesoría Interiorismo Comercial', 10, 13),
   pdf('VJ - Modelado 3D + Renderizado', 14, 21),

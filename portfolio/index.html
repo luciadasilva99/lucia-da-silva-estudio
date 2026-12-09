@@ -101,6 +101,7 @@
   .ptext p { font-size:2.2cqw; line-height:1.45; color:#8b8b8b; font-weight:300; margin-top:4.5cqw; }
   .ptext figure { margin-top:5cqw; }
   .ptext figure img { width:100%; max-height:38cqw; object-fit:cover; display:block; }
+  .ptext figure.vertical img { width:auto; height:50cqw; max-height:none; }
   .ptext figure.swatch img { width:26cqw; aspect-ratio:1; object-fit:cover; }
   .ptext figcaption { font-size:1.6cqw; color:#777; margin-top:1.2cqw; font-weight:300; }
   .btn-antes {
@@ -201,7 +202,7 @@ const H = {
   // TotalEnergies: se muestra cuando haya fotos (completar "imgs" y "fig")
   total: { t:'TotalEnergies', sub:'Dirección de Obra — Montaje de Stand', loc:'AOG Patagonia, Neuquén | 2026',
     p:'Dirección de obra del montaje de un stand de 90 m² para TotalEnergies en la AOG Patagonia 2026, junto a Artek. Coordinamos a los gremios en el predio, controlamos cada etapa contra planos y cronograma, y entregamos el stand listo para la apertura de la exposición.',
-    fig:{src:'img/total/ingreso.jpg', cap:'Ingreso'}, imgs:[{src:'img/total/general.jpg'}], tall:true, cap:'Stand terminado' },
+    fig:{src:'img/total/ingreso.jpg', cap:'Ingreso', vertical:true}, imgs:[{src:'img/total/general.jpg'}], tall:true, cap:'Stand terminado' },
   sa: { t:'SA', sub:'Modelado 3D y Renderizado', loc:'Buenos Aires | 2026',
     p:'Modelado y renderizado exterior para Melben Estudio. Una casa minimalista en diálogo con la naturaleza: un volumen grafito que se aligera con madera en las aberturas y se abre por completo a una galería que conecta living, comedor y cocina con el jardín.',
     fig:{src:P+'santa-ana/fachada-frontal.jpg', cap:'Fachada frontal'}, imgs:[{src:P+'santa-ana/fachada-posterior.jpg', cap:'Fachada posterior'}] },
@@ -217,7 +218,7 @@ const H = {
 };
 
 const textPage = x => {
-  const fig = x.fig ? `<figure class="${x.fig.swatch?'swatch':''}"><img src="${x.fig.src}" alt="${x.fig.cap}" draggable="false"><figcaption>${x.fig.cap}</figcaption></figure>` : '';
+  const fig = x.fig ? `<figure class="${x.fig.swatch?'swatch':''}${x.fig.vertical?'vertical':''}"><img src="${x.fig.src}" alt="${x.fig.cap}" draggable="false"><figcaption>${x.fig.cap}</figcaption></figure>` : '';
   const btn = x.antes ? `<button class="btn-antes" data-antes>Ver el antes <span>→</span></button>` : '';
   return { html:`<div class="pg ptext"><h2>${x.t}</h2><div class="sub">${x.sub}</div><div class="loc">${x.loc}</div><p>${x.p}</p>${btn}${fig}</div>` };
 };

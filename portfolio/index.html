@@ -365,6 +365,7 @@ if (f.single) {
   document.querySelector('.help small').textContent = 'o usá las flechas de abajo';
 }
 help.onclick = hideHelp;
+if (flip.getCurrentPageIndex() > 0) hideHelp();   // si entra con link directo a una página, sin cartel
 setTimeout(hideHelp, 9000);
 
 function upd() { count.textContent = (flip.getCurrentPageIndex() + 1) + ' / ' + total; }

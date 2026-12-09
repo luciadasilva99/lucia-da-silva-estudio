@@ -94,6 +94,7 @@
   #count { min-width:80px; text-align:center; }
   .bar button.pill { width:auto; border-radius:20px; padding:0 16px; font-size:10.5px; position:absolute; left:clamp(16px,3vw,40px); }
   .bar { position:relative; }
+  @media (max-width:700px) { .bar { gap:12px; } .bar button.pill { position:static; } }
 
   /* cartel de ayuda */
   .help {
@@ -110,7 +111,7 @@
   .help small { display:block; margin-top:10px; opacity:.7; }
 
   /* visor del "antes" */
-  .lightbox { position:fixed; inset:0; z-index:100; background:rgba(20,17,13,.88); display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:20px; }
+  .lightbox { position:fixed; inset:0; z-index:130; background:rgba(20,17,13,.88); display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:20px; }
   .lightbox.is-open { display:flex; }
   .lightbox img { max-width:min(1100px,94vw); max-height:72vh; display:block; box-shadow:0 10px 40px rgba(0,0,0,.4); }
   .lightbox .tabs { display:flex; gap:8px; }
@@ -120,6 +121,21 @@
   }
   .lightbox .tabs button.is-on { background:#fff; color:var(--ink); }
   .lightbox .close { position:absolute; top:18px; right:18px; }
+
+  /* celular: tocar una hoja la abre en grande para leerla (lupa) */
+  .zoom { position:fixed; inset:0; z-index:120; display:none; flex-direction:column;
+    background:#EAE1D1 url('/assets/images/materiales/lino.webp') center/500px; }
+  .zoom.is-open { display:flex; }
+  .zoom-scroll { flex:1; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch; display:flex; }
+  .zoom-inner { margin:auto; padding:14px; }
+  .zoom-inner .page { position:relative !important; display:block !important; left:auto !important; top:auto !important;
+    transform:none !important; box-shadow:0 10px 30px rgba(35,22,10,.35); }
+  .zoom-bar { flex:none; height:64px; display:flex; align-items:center; justify-content:center; gap:14px; }
+  .zoom-bar button { height:40px; min-width:40px; border-radius:20px; border:1px solid rgba(33,28,22,.28);
+    background:rgba(251,248,241,.85); color:var(--ink); font-size:16px; padding:0 14px; cursor:pointer; }
+  .zoom-bar .mono { font-size:10.5px; }
+  .zoom-close { position:absolute; top:12px; right:12px; z-index:2; height:36px; border-radius:18px; border:1px solid rgba(33,28,22,.28);
+    background:rgba(251,248,241,.9); padding:0 14px; font-size:10.5px; cursor:pointer; color:var(--ink); }
 
   /* ---- páginas ---- */
   .page { background:#fff; overflow:hidden; container-type:inline-size; }
@@ -218,6 +234,7 @@
   <button id="next" class="pulse" aria-label="Página siguiente">&rarr;</button>
 </div>
 
+<div class="zoom" id="zoom" role="dialog" aria-label="Hoja en grande">  <button class="zoom-close mono" id="zclose">Cerrar ✕</button>  <div class="zoom-scroll" id="zscroll"><div class="zoom-inner" id="zinner"></div></div>  <div class="zoom-bar">    <button id="zprev" aria-label="Hoja anterior">&larr;</button>    <button id="zfit" class="mono">Ampliar +</button>    <button id="znext" aria-label="Hoja siguiente">&rarr;</button>  </div></div>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Antes y después">
   <button class="close" id="lb-close">Cerrar ✕</button>
   <img id="lb-img" alt="">
@@ -410,11 +427,12 @@ const f = fit();
 const flip = new St.PageFlip(book, {
   width: f.pw, height: Math.floor(f.pw / RATIO), size: 'fixed',
   showCover: true, usePortrait: f.single, maxShadowOpacity: 0.35,
-  mobileScrollSupport: false, flippingTime: 800,
+  mobileScrollSupport: false, flippingTime: 800, disableFlipByClick: f.narrow,
   // link directo a una página: .../portfolio/#p=6
   startPage: Math.max(0, (+(location.hash.match(/p=(\d+)/) || [])[1] || 1) - 1)
 });
-flip.loadFromHTML(book.querySelectorAll('.page'));
+const pageEls = [...book.querySelectorAll('.page')];
+flip.loadFromHTML(pageEls);
 
 const count = document.getElementById('count');
 const total = pages.length;
@@ -422,7 +440,7 @@ const help = document.getElementById('help');
 const hideHelp = () => help.classList.add('is-hidden');
 if (f.narrow) {
   document.getElementById('help-text').textContent = 'Deslizá la hoja hacia un costado para pasar de página';
-  document.querySelector('.help small').textContent = 'o usá las flechas de abajo';
+  document.querySelector('.help small').textContent = 'Tocá una hoja para verla en grande';
 }
 help.onclick = hideHelp;
 if (flip.getCurrentPageIndex() > 0) hideHelp();   // si entra con link directo a una página, sin cartel
@@ -430,6 +448,49 @@ setTimeout(hideHelp, 9000);
 
 function upd() { count.textContent = (flip.getCurrentPageIndex() + 1) + ' / ' + total; }
 flip.on('flip', () => { upd(); hideHelp(); center(); });
+
+/* ---------- Lupa para celular: tocar una hoja la muestra en grande ---------- */
+const zoom = document.getElementById('zoom'), zinner = document.getElementById('zinner'), zscroll = document.getElementById('zscroll');
+let zIdx = 0, zBig = false;
+function zShow() {
+  const fitW = Math.min(innerWidth - 28, (innerHeight - 64 - 28) * RATIO);
+  const w = Math.round(zBig ? fitW * 1.7 : fitW);
+  const el = pageEls[zIdx].cloneNode(true);
+  el.removeAttribute('style');
+  el.style.width = w + 'px'; el.style.height = Math.round(w / RATIO) + 'px';
+  el.querySelectorAll('video').forEach(v => { v.muted = true; v.play && v.play().catch(() => {}); });
+  zinner.replaceChildren(el);
+  document.getElementById('zfit').textContent = zBig ? 'Achicar −' : 'Ampliar +';
+  document.getElementById('zprev').disabled = zIdx === 0;
+  document.getElementById('znext').disabled = zIdx === total - 1;
+  zscroll.scrollTo(0, 0);
+}
+function zOpen(i) { zIdx = i; zBig = false; zoom.classList.add('is-open'); zShow(); hideHelp(); }
+function zClose() { zoom.classList.remove('is-open'); zinner.replaceChildren(); flip.turnToPage(zIdx); upd(); center(); }
+document.getElementById('zclose').onclick = zClose;
+document.getElementById('zprev').onclick = () => { if (zIdx > 0) { zIdx--; zShow(); } };
+document.getElementById('znext').onclick = () => { if (zIdx < total - 1) { zIdx++; zShow(); } };
+document.getElementById('zfit').onclick = () => { zBig = !zBig; zShow(); };
+zinner.addEventListener('dblclick', () => { zBig = !zBig; zShow(); });
+// enlaces dentro de la hoja ampliada (índice, contacto, ver el antes)
+zinner.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) { e.preventDefault(); zIdx = +go.dataset.go; zBig = false; zShow(); }
+  if (e.target.closest('[data-antes]')) openLb('antes');
+});
+// un toque (sin arrastrar) sobre una hoja del libro abre la lupa; deslizar sigue pasando de página
+if (f.narrow) {
+  let t0 = null;
+  book.addEventListener('pointerdown', e => { t0 = { x:e.clientX, y:e.clientY, t:Date.now() }; }, true);
+  book.addEventListener('pointerup', e => {
+    if (!t0) return;
+    const moved = Math.hypot(e.clientX - t0.x, e.clientY - t0.y), quick = Date.now() - t0.t < 400;
+    t0 = null;
+    if (moved > 10 || !quick || e.target.closest('a,button,video,[data-go]')) return;
+    const pg = e.target.closest('.page'); if (!pg) return;
+    const i = pageEls.indexOf(pg); if (i >= 0) zOpen(i);
+  }, true);
+}
 
 /* libro siempre centrado: cerrado (tapa o contratapa) se corre media hoja; abierto vuelve al medio */
 const stage = document.querySelector('.stage');

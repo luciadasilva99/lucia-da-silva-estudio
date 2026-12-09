@@ -20,7 +20,9 @@
     t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   })(window, document, "clarity", "script", "yv9lywlscl");
-  clarity("set", "propuesta", "portfolio");
+  var EST = location.pathname.indexOf('/portfolio-estudio') === 0;
+  clarity("set", "propuesta", EST ? "portfolio-estudio" : "portfolio");
+  if (EST) document.title = "Portfolio del estudio — Lucía Da Silva Estudio";
   (function(){ var q = new URLSearchParams(location.search), v = q.get("c") || q.get("de"); if (v) clarity("set", "visitante", v.toLowerCase()); })();
 </script>
 <style>
@@ -182,6 +184,7 @@
   /* proyecto: página de texto */
   .ptext { padding:12cqw 15cqw; }
   .ptext .btn-antes { align-self:flex-start; }
+  .ctxt { position:absolute; left:10%; font-weight:300; font-size:2.95cqw; line-height:1; color:#333; white-space:nowrap; }
   .ptext h2 { font-weight:300; font-size:6.4cqw; letter-spacing:.02em; line-height:1; text-transform:uppercase; }
   .ptext .sub { font-size:1.6cqw; margin-top:.8cqw; }
   .ptext .loc { font-size:2.3cqw; margin-top:5cqw; }
@@ -266,7 +269,10 @@
 <script>
 const P = '/assets/images/proyectos/';
 const M = '/assets/images/materiales/';
-const FOOT = 'Lucía Da Silva | Diseñadora de Interiores | Portafolio Académico y Profesional';
+// misma pieza en dos versiones: /portfolio/ (personal, con CV) y /portfolio-estudio/ (del estudio, para la web)
+const STUDIO = location.pathname.startsWith('/portfolio-estudio');
+const FOOT = STUDIO ? 'Lucía Da Silva Estudio | Diseño de Interiores | Proyectos Seleccionados'
+                    : 'Lucía Da Silva | Diseñadora de Interiores | Portafolio Académico y Profesional';
 const pad = n => String(n).padStart(2,'0');
 
 const ICON = {
@@ -274,7 +280,7 @@ const ICON = {
   mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>',
   web:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>'
 };
-const WA = 'https://wa.me/5491135659808?text=' + encodeURIComponent('Hola Lucía, vi tu portfolio y me gustaría hablar con vos.');
+const WA = 'https://wa.me/5491135659808?text=' + encodeURIComponent(STUDIO ? 'Hola, vi el portfolio del estudio y me gustaría hacerles una consulta.' : 'Hola Lucía, vi tu portfolio y me gustaría hablar con vos.');
 const CONTACT = `
   <a href="${WA}" target="_blank" rel="noopener">${ICON.wa}+54 9 11 3565 9808</a>
   <a href="mailto:hola@luciadasilvaestudio.com.ar">${ICON.mail}hola@luciadasilvaestudio.com.ar</a>
@@ -365,9 +371,11 @@ const SECCIONES = [
 /* ---------- Armado ---------- */
 const pages = [
   { pdf:1, bare:true }, { pdf:2 }, { index:true }, { pdf:4 },
-  { pdf:5, cv:true }
+  STUDIO ? textPage({ t:'El estudio', sub:'Diseño de Interiores', loc:'Neuquén Capital | Patagonia',
+      p:'Diseñamos espacios que se atreven a tener personalidad propia. Nuestro recorrido comenzó en Buenos Aires y continuó en Barcelona, donde sumamos experiencia y una mirada que todavía hoy nos acompaña.</p><p>Hoy, con sede en Neuquén Capital, incorporamos a nuestros proyectos una mirada viajera, alimentada por distintas culturas, ciudades y formas de habitar.</p><p>Referencias mediterráneas, identidad porteña y esencia patagónica se encuentran en nuestra manera de diseñar: interiores con carácter, donde cada proyecto encuentra su propia personalidad.', fig:null })
+         : { pdf:5, cv:true }
 ];
-const indexItems = [{ label:'Currículum Vitae', at:4 }];
+const indexItems = [{ label: STUDIO ? 'El estudio' : 'Currículum Vitae', at:4 }];
 SECCIONES.forEach(s => {
   indexItems.push({ label:s.label, at: pages.length + (s.titleAt || 0) });
   pages.push(...s.pages);
@@ -376,6 +384,11 @@ pages.push({ pdf:40, back:true, bare:true });
 
 const pdfImg = n => `<img class="full" src="img/p-${pad(n)}.jpg" alt="" draggable="false">`;
 // tapa el número viejo del PDF con un pedacito de la misma hoja (tomado de un poco más arriba)
+// parche genérico: tapa un rectángulo con un pedazo de la misma hoja tomado D% más arriba
+function texPatch(n, L, T, W, Hh, D) {
+  const bx = L / (100 - W) * 100, by = (T - D) / (100 - Hh) * 100;
+  return `<div class="patch" style="left:${L}%;top:${T}%;width:${W}%;height:${Hh}%;background:url(img/p-${pad(n)}.jpg) no-repeat ${bx}% ${by}% / ${100/W*100}% ${100/Hh*100}%"></div>`;
+}
 function numPatch(n, side) {
   const L = side === 'l' ? 7.2 : 88.6, T = 94.7, W = 3.6, Hh = 2.3, D = 3.2;
   const bx = L / (100 - W) * 100, by = (T - D) / (100 - Hh) * 100;
@@ -401,6 +414,11 @@ const html = pages.map((pg, i) => {
       <div class="patch" style="left:56%;top:45.9%;width:30%;height:2.6%;background:#fff"></div>
       <div class="tool" style="left:57%;top:46.2%">SketchUp, Enscape &amp; V-Ray</div>`;
     if (!pg.bare) inner += numPatch(pg.pdf, side) + `<span class="num ${side}" data-pdf="${pg.pdf}">${n}</span>`;
+    // versión estudio: el pie de las hojas del PDF se reemplaza por el del estudio
+    if (STUDIO && !pg.bare && side === 'l') inner += texPatch(pg.pdf, 12, 93.6, 78, 5, 6) + `<span class="foot">${FOOT}</span>`;
+    // versión estudio: tapa con los datos del estudio
+    if (STUDIO && pg.pdf === 1) inner += texPatch(1, 8.5, 79.5, 83, 14.5, 30) +
+      `<div class="ctxt" style="top:81.1%">Lucía Da Silva Estudio</div><div class="ctxt" style="top:85.5%">Diseño de Interiores</div><div class="ctxt" style="top:89.9%">Proyectos Seleccionados</div><div class="ctxt" style="top:89.9%;left:auto;right:10.2%">2026</div>`;
     inner += `</div>`;
   } else {
     inner = pg.html.replace(/<\/div>$/, '') +

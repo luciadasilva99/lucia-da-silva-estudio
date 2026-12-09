@@ -518,9 +518,9 @@ function center(target) {
 flip.on('changeState', e => {
   if (e.data !== 'flipping' && e.data !== 'user_fold') return;
   const i = flip.getCurrentPageIndex();
-  if (i === 0) center(1);
-  else if (i <= 2) center(0);
-  else if (i >= total - 3) center(total - 1);
+  if (i === 0) center(1);                    // abriendo desde la tapa
+  else if (i === total - 1) center(total - 2); // abriendo desde la contratapa
+  // al cerrar (volver a tapa o contratapa) se acomoda al terminar de pasar la hoja
 });
 // primera ubicación sin animación (que no se vea deslizar al cargar)
 stage.classList.add('no-anim'); center(); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('no-anim')));
